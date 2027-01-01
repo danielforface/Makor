@@ -35,3 +35,46 @@ jobs:
         run: git diff --exit-code -- Makor-Demo-HE.html START-HERE-HE.html
       - name: Validate source archive
         run: python scripts/package.py
+
+  bundles:
+    name: Verify portable Windows package
+    needs: application
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned Windows runtime and license
+        shell: bash
+        run: |
+          mkdir runtime
+          curl -fsSL --retry 3 https://nodejs.org/dist/v24.24.0/win-x64/node.exe -o runtime/node.exe
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/nodejs/node/v24.24.0/LICENSE -o runtime/LICENSE.txt
+      - name: Verify both downloads and build the archives
+        run: python scripts/package.py --runtime runtime
+      - name: Test the extracted application with its bundled node.exe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = Get-Item dist/*-Windows-x64.zip
+          $dest = Join-Path $env:RUNNER_TEMP 'Makor portable'
+          Expand-Archive -LiteralPath $bundle.FullName -DestinationPath $dest
+          Set-Location (Join-Path $dest 'Makor')
+          & .\runtime\node.exe --test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\runtime\node.exe evaluation.mjs --strict
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\runtime\node.exe holdout.mjs --strict
+          exit $LASTEXITCODE
+      - name: Attach tested packages and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Makor-bundles
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            dist/*-Windows-x64.zip
+            dist/*-Source.zip
+            dist/SHA256SUMS.txt

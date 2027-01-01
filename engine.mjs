@@ -227,7 +227,8 @@ function evidence(text, start, end) {
   if (b === ceiling && b < text.length && !/\s/u.test(text[b])) {
     while (b > end && !/\s/u.test(text[b - 1])) b--;
   }
-  return text.slice(a, b).trim();
+  const quote = text.slice(a, b).trim();
+  return { quote, quoteStart: text.indexOf(quote, a) };
 }
 
 const STOP_WORD =
@@ -242,10 +243,10 @@ function extract(text, words, hits, selected, alert, ambiguous) {
   const add = (key, label, start, end) => {
     if (seen.has(key) || end <= start) return;
     const value = text.slice(start, end),
-      quote = evidence(text, start, end);
-    if (!quote.includes(value)) return;
+      { quote, quoteStart } = evidence(text, start, end);
+    if (start < quoteStart || end > quoteStart + quote.length) return;
     seen.add(key);
-    items.push({ label, value, quote });
+    items.push({ label, value, quote, start, quoteStart });
   };
   const topic = hits.find((h) => h.id === selected) || hits[0];
   if (topic) add('topic', ambiguous ? 'נושא ראשון' : 'נושא הפנייה', topic.start, topic.end);
@@ -422,7 +423,7 @@ export function analyzeLocal(text, routes = DEFAULT_ROUTES) {
   const alternatives = [...ids].filter((id) => id !== routeId).slice(0, 4);
   const quoteEvents = hits.slice(0, 4);
   if (alert) quoteEvents.unshift(alert);
-  const quotes = [...new Set(quoteEvents.map((e) => evidence(text, e.start, e.end)))];
+  const quotes = [...new Set(quoteEvents.map((e) => evidence(text, e.start, e.end).quote))];
   const { facts, seen } = extract(text, words, hits, routeId, alert, hits.length > 1 && !hazard);
   const clues = hits.slice(0, 2).map((h) => '״' + h.value + '״');
   let reason;

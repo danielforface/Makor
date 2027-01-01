@@ -199,6 +199,7 @@ function login(setup) {
   selected = '';
   search = '';
   tab = 'all';
+  docFilter = 'all';
   page = 'inbox';
   question = '';
   root.innerHTML = `<div class="entry"><main class="entryPanel"><div class="intro">${logo}
@@ -288,12 +289,25 @@ function rowList() {
       .join('') || empty('אין פניות מתאימות')
   );
 }
-function marked(text, values) {
+// Older records and model output only have the quotation and the value.
+// Anchor the match inside that quotation, even if the same words appeared earlier.
+function locateFact(text, { value, quote, start, quoteStart }) {
+  if (!Number.isInteger(quoteStart) || quoteStart < 0 || !text.startsWith(quote, quoteStart))
+    quoteStart = text.indexOf(quote);
+  if (
+    !Number.isInteger(start) ||
+    start < quoteStart ||
+    !quote.startsWith(value, start - quoteStart)
+  )
+    start = quoteStart + quote.indexOf(value);
+  return { value, start, quoteStart };
+}
+function marked(text, spans) {
   const ranges = [];
-  for (const value of values.filter(Boolean).sort((a, b) => b.length - a.length)) {
-    const i = text.indexOf(value),
-      j = i + value.length;
-    if (i >= 0 && !ranges.some(([a, b]) => i < b && j > a)) ranges.push([i, j]);
+  for (const { value, start: i } of spans.sort((a, b) => b.value.length - a.value.length)) {
+    const j = i + value.length;
+    if (i >= 0 && text.startsWith(value, i) && !ranges.some(([a, b]) => i < b && j > a))
+      ranges.push([i, j]);
   }
   let start = 0,
     out = '';
@@ -315,7 +329,7 @@ function caseView() {
  ${a.urgent ? notice('נדרשת בדיקה מיידית של גורם מוסמך לפי הנוהל המקומי. המערכת אינה מוקד חירום.', 'warn') : ''}
  <div class="original"><span class="row">${icon('quote', 16)}${c.updates?.length ? 'הפנייה והשלמות שהתקבלו' : 'הפנייה המקורית'}</span><p id="originalText">${marked(
    c.text,
-   a.facts.map((f) => f.value),
+   a.facts.map((f) => locateFact(c.text, f)),
  )}</p></div>
  <section class="rec"><div class="row spread"><div class="row"><span class="teal">${icon('target', 21)}</span><h3>המלצת ניתוב</h3></div><span class="engine">${icon(a.engine === 'gemini' ? 'ai' : 'lock', 14)}${engineName(a.engine)}</span></div>
  <div class="row start">${ri(a.routeId)}<div><h3 class="target">${e(rd(a.routeId))}</h3><p>${e(a.reason)}</p>
@@ -338,6 +352,11 @@ function caseView() {
 
 function cloudChoice() {
   return state.cloud ? checkRow('cloud', 'שימוש ב־Gemini לבקשה זו') : '';
+}
+function editQuestion(value) {
+  question = value;
+  result = null;
+  $('#results').replaceChildren();
 }
 function bookView() {
   return (
@@ -368,16 +387,17 @@ function resultView() {
  <hr>${r.rated ? '<b class="teal">תודה, המשוב נשמר.</b>' : `<h3>האם מצאתם תשובה מספקת?</h3><div class="row wrap">${btn('rate', 'כן', 'check', 'outline', key('yes'))}${btn('rate', 'חלקית', '', 'outline', key('partial'))}${btn('rate', 'לא', '', 'outline', key('no'))}</div>`}</section>`;
 }
 function filesView() {
+  const filter = admin() ? docFilter : 'approved';
   return (
     heading(
       'ספריית נהלים',
       'כל גרסה חדשה ממתינה לאישור לפני שתופיע בתוצאות',
       admin() ? btn('addDoc', 'הוספת נוהל', 'plus', 'primary') : '',
     ) +
-    `<section class="card padded"><div class="row spread wrap"><h2>מסמכים בספרייה</h2><div class="tabs">${(admin() ? ['all', 'approved', 'draft', 'archived'] : ['approved']).map((t) => btn('docFilter', t === 'approved' ? 'מאושרים' : labels[t], '', docFilter === t ? 'on' : '', key(t))).join('')}</div></div>
+    `<section class="card padded"><div class="row spread wrap"><h2>מסמכים בספרייה</h2><div class="tabs">${(admin() ? ['all', 'approved', 'draft', 'archived'] : ['approved']).map((t) => btn('docFilter', t === 'approved' ? 'מאושרים' : labels[t], '', filter === t ? 'on' : '', key(t))).join('')}</div></div>
  ${
    state.docs
-     .filter((d) => docFilter === 'all' || docFilter === d.status)
+     .filter((d) => filter === 'all' || filter === d.status)
      .map(
        (d) =>
          `<button class="docRow" type="button" data-act="doc" ${key(d.id)}><span class="heroIcon">${icon('files', 22)}</span><span><b>${e(d.title)}</b><small>גרסה ${e(d.version)} · ${nice(d.updated || d.created, true)}</small></span>${badge(d.status, d.status === 'approved' ? 'מאושר' : '')}${icon('arrow')}</button>`,
@@ -617,10 +637,11 @@ function showQuote(isFact, i) {
   const c = active(),
     a = c.analysis,
     fact = isFact ? a.facts[i] : null,
-    quote = isFact ? fact.quote : a.quotes[i];
-  $('#originalText').innerHTML = marked(c.text, [quote]);
+    quote = isFact ? fact.quote : a.quotes[i],
+    { start, quoteStart } = fact ? locateFact(c.text, fact) : { quoteStart: c.text.indexOf(quote) };
+  $('#originalText').innerHTML = marked(c.text, [{ value: quote, start: quoteStart }]);
   $('#citation').innerHTML =
-    `<div class="paragraph hit"><div class="row spread"><b>${fact ? e(fact.label) : 'בסיס ההמלצה'} · ציטוט מדויק</b>${btn('clearQuote', '', 'close', 'ghost', 'aria-label="סגירת ציטוט"')}</div><p>${fact ? marked(quote, [fact.value]) : e(quote)}</p></div>`;
+    `<div class="paragraph hit"><div class="row spread"><b>${fact ? e(fact.label) : 'בסיס ההמלצה'} · ציטוט מדויק</b>${btn('clearQuote', '', 'close', 'ghost', 'aria-label="סגירת ציטוט"')}</div><p>${fact ? marked(quote, [{ value: fact.value, start: start - quoteStart }]) : e(quote)}</p></div>`;
   $('#citation').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 async function mutate(action, body, msg) {
@@ -732,7 +753,8 @@ async function click(button) {
       $('#ask textarea').focus();
       return;
     case 'example':
-      $('#ask textarea').value = button.textContent.trim();
+      editQuestion(button.textContent.trim());
+      $('#ask textarea').value = question;
       $('#ask textarea').focus();
       return;
     case 'doc':
@@ -869,9 +891,11 @@ async function onSubmit(f) {
     b.engine = b.cloud ? 'gemini' : 'local';
     b.confirm = !!b.cloud;
     if (act === 'ask') {
-      question = b.question;
+      editQuestion(b.question);
       attachedAt = Date.now();
-      result = await api(act, b);
+      const answer = await api(act, b);
+      if (question !== b.question) return;
+      result = answer;
       renderMain();
       $('#results').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
@@ -936,6 +960,7 @@ document.addEventListener('submit', (ev) => {
   });
 });
 document.addEventListener('input', (ev) => {
+  if (ev.target.matches('#ask textarea')) editQuestion(ev.target.value);
   if (ev.target.id === 'search') {
     search = ev.target.value;
     $('#rows').innerHTML = rowList();

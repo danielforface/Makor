@@ -9,8 +9,11 @@ function checked(text, expected, routes) {
   for (const quote of result.quotes) {
     assert.ok(quote.length && text.includes(quote), 'Every routing excerpt is verbatim');
   }
-  for (const { label, value, quote } of result.facts) {
+  for (const { label, value, quote, start, quoteStart } of result.facts) {
     assert.ok(label && value && quote.includes(value) && text.includes(quote), label);
+    assert.equal(text.slice(quoteStart, quoteStart + quote.length), quote);
+    assert.equal(text.slice(start, start + value.length), value);
+    assert.ok(start >= quoteStart && start + value.length <= quoteStart + quote.length);
   }
   return result;
 }
@@ -31,6 +34,15 @@ test('Hebrew prefixes, punctuation and vowel marks never alter source excerpts',
   checked('בכיתה אין Wi-Fi ובמסדרון החיבור תקין', 'it');
   checked('אין אינטרנט', 'it');
   checked('כשהמחשב מתחיל לפעול מופיעות שגיאות.', 'it');
+});
+
+test('A repeated device is anchored to the reported fault, including within one sentence', () => {
+  for (const separator of ['.  ', ', ']) {
+    const text = '💡 המקרן תקין' + separator + 'בחדר 207 המקרן מקולקל.';
+    const topic = checked(text, 'it').facts.find((f) => f.value === 'המקרן');
+    assert.equal(topic.start, text.lastIndexOf('המקרן'));
+    assert.equal(topic.quoteStart, separator.startsWith('.') ? text.indexOf('בחדר') : 0);
+  }
 });
 
 test('An unrelated team and an explicitly functioning device do not create conflicts', () => {

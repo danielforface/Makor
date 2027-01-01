@@ -1,4 +1,4 @@
-"""Build Makor archives offline from a reviewed file list. Python 3.9+."""
+"""Build Makor archives offline from a reviewed file list. Python 3.10+."""
 
 import argparse
 import hashlib
@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # https://nodejs.org/dist/v24.24.0/SHASUMS256.txt, entry win-x64/node.exe
 NODE_SHA256 = "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e"
+# https://github.com/nodejs/node/blob/v24.24.0/LICENSE, LF line endings
+LICENSE_SHA256 = "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b"
 REQUIRED = """
 .gitignore README.md PILOT.md Makor-Demo-HE.html package.json
 Start-Makor.cmd Run-Tests.cmd start.sh
@@ -19,13 +21,12 @@ holdout.mjs policy.mjs server.mjs
 public/app.js public/index.html public/mark.svg public/style.css
 fixtures/bench.json fixtures/holdout.json
 test/api.test.mjs test/engine.test.mjs test/gemini.test.mjs test/policy.test.mjs
-qa/browser.py scripts/package.py
-""".split()
-OPTIONAL = """
+qa/browser.py qa/screenshots.py scripts/package.py
 .gitattributes .github/workflows/ci.yml SECURITY.md START-HERE-HE.html
 docs/OPERATIONS.md docs/ARCHITECTURE.md docs/README.en.md docs/makor.svg
 scripts/build_guide.py
 """.split()
+SCREENSHOTS = ("docs/triage.png", "docs/policy.png")
 # This detects common accidental pastes. Review all release files before publishing.
 SECRET = re.compile(
     rb"AIza[\w-]{35}|github_pat_[\w]{50,}|gh[pousr]_[\w]{30,}"
@@ -75,8 +76,8 @@ def write_zip(path, files, runtime=None):
             bundle.writestr(member(name), files[name])
         if runtime:
             license_text = read_text_file(runtime, "LICENSE.txt")
-            if not license_text.strip():
-                raise ValueError("Node.js LICENSE.txt is empty")
+            if hashlib.sha256(license_text).hexdigest() != LICENSE_SHA256:
+                raise ValueError("LICENSE.txt does not match Node.js 24.24.0")
             bundle.writestr(member("runtime/LICENSE.txt"), license_text)
             exe = checked_path(runtime, "node.exe")
             digest = hashlib.sha256()
@@ -98,8 +99,12 @@ def write_zip(path, files, runtime=None):
 
 
 def build(out, runtime):
-    names = REQUIRED + [name for name in OPTIONAL if (ROOT / name).exists()]
-    files = {name: read_text_file(ROOT, name) for name in names}
+    files = {name: read_text_file(ROOT, name) for name in REQUIRED}
+    for name in SCREENSHOTS:
+        data = checked_path(ROOT, name).read_bytes()
+        if not data.startswith(b"\x89PNG\r\n\x1a\n") or SECRET.search(data):
+            raise ValueError(f"Expected a reviewed PNG screenshot in {name}")
+        files[name] = data
     version = json.loads(files["package.json"])["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?", version):
         raise ValueError("Invalid package version")

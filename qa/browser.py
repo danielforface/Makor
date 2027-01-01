@@ -77,17 +77,37 @@ with tempfile.TemporaryDirectory() as temp:
                 p.locator(".caseRow").first.wait_for()
                 check()
                 assert p.locator(".caseRow").count() == 6
-                act("fact", 1)
+                p.locator(".fact").filter(has_text="בחדר 204").click()
                 p.locator("#citation .hit").wait_for()
+                assert p.locator("#citation mark").inner_text() == "בחדר 204"
                 act("clearQuote")
                 act("quote", 0)
                 assert p.locator("#citation").inner_text().strip()
                 act("new")
                 field("new", "text").fill(
-                    "בבית ספר שקד בחדר 345 המקרן לא עובד מאז הבוקר."
+                    "בבית ספר שקד המקרן תקין. בחדר 345 המקרן לא עובד מאז הבוקר."
                 )
                 submit("new")
                 p.locator(".caseTitle").filter(has_text="שקד").wait_for()
+                source = p.locator("#originalText").inner_html()
+                assert "המקרן תקין." in source and "<mark>המקרן</mark> לא עובד" in source
+                if full:
+                    # Previously saved records contain text and quotes without offsets.
+                    def legacy_state(route):
+                        response = route.fetch()
+                        payload = response.json()
+                        for case in payload["state"]["cases"]:
+                            for fact in case["analysis"]["facts"]:
+                                fact.pop("start", None)
+                                fact.pop("quoteStart", None)
+                        route.fulfill(response=response, json=payload)
+
+                    p.route("**/api/state", legacy_state, times=1)
+                    p.reload()
+                    p.locator("#originalText").filter(has_text="345").wait_for()
+                    assert "<mark>המקרן</mark> לא עובד" in p.locator("#originalText").inner_html()
+                p.locator(".fact").filter(has_text="המקרן").first.click()
+                assert p.locator("#originalText mark").inner_text().startswith("בחדר 345")
                 act("decide")
                 field("decision", "routeId").select_option("facilities")
                 field("decision", "note").fill("נדרש טיפול במחבר בקיר")
@@ -106,18 +126,43 @@ with tempfile.TemporaryDirectory() as temp:
                 submit("append")
                 p.locator("#originalText").filter(has_text="המורים").wait_for()
                 act("page", "book")
+                if full:
+                    # Hold one real local answer until the user changes the question.
+                    pending = []
+                    p.route("**/api/ask", lambda route: pending.append(route), times=1)
+                    act("example")
+                    submit("ask")
+                    p.locator("#busy").wait_for()
+                    field("ask", "question").fill("שאלה אחרת")
+                    pending.pop().continue_()
+                    p.locator("#busy").wait_for(state="hidden")
+                    assert field("ask", "question").input_value() == "שאלה אחרת"
+                    assert p.locator("#results").inner_text() == ""
+                p.locator('[data-act="example"]').nth(1).click()
+                submit("ask")
+                p.locator(".evidence").filter(has_text="ההסעות").wait_for()
+                field("ask", "question").fill("שאלה חדשה")
+                assert p.locator("#results").inner_text() == ""
+                p.locator('[data-act="example"]').nth(1).click()
+                submit("ask")
+                p.locator(".evidence").wait_for()
                 act("example")
+                assert p.locator("#results").inner_text() == ""
                 submit("ask")
                 p.locator(".evidence").wait_for()
                 shot("book")
                 check()
                 act("doc")
-                p.locator("dialog .hit").wait_for()
+                p.locator("dialog .hit").filter(has_text="כיתת מחשבים").wait_for()
                 act("close")
                 act("rate", "yes")
                 field("feedback", "baseline").fill("120")
                 submit("feedback")
                 p.locator("#results .teal").wait_for()
+                field("ask", "question").fill("איפה מוצאים את לוח חיסוני החורף?")
+                submit("ask")
+                p.get_by_text("לא נמצאה תשובה מבוססת", exact=True).wait_for()
+                assert p.locator(".evidence").count() == 0
                 act("page", "chart")
                 p.get_by_text("בחיפוש ידני", exact=False).wait_for()
                 check()
@@ -155,12 +200,19 @@ with tempfile.TemporaryDirectory() as temp:
                     field("staff", "repeat").fill(st)
                     submit("staff")
                     p.locator("#modal").wait_for(state="hidden")
+                    act("page", "files")
+                    act("docFilter", "draft")
+                    assert p.locator(".docRow").count() == 0
                     act("logout")
                     field("access", "role").select_option("staff")
                     field("access", "password").fill(st)
                     submit("access")
                     p.locator(".caseRow").first.wait_for()
                     assert p.locator('button[data-id="settings"]').count() == 0
+                    act("page", "files")
+                    assert p.locator('[data-act="docFilter"].on').get_attribute("data-id") == "approved"
+                    assert p.locator(".docRow").count() == 5
+                    act("page", "inbox")
                     act("new")
                     assert not field("new", "cloud").is_checked()
                     act("close")
