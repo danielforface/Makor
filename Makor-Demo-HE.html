@@ -1,0 +1,3591 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112e38">
+<title>מקור · סביבת עבודה לצוותי חינוך</title>
+
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f4f7f9;
+  --nav: #102f39;
+  --ink: #183640;
+  --text: #344f5c;
+  --muted: #627785;
+  --line: #dee6eb;
+  --green: #007966;
+  --mint: #e6f7f3;
+  --soft: #f4f7f9;
+  --shadow: 0 2px 5px #142c3e04, 0 5px 18px #142c3e03;
+  font-family: 'Noto Sans Hebrew', Arial, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.55;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-width: 310px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    border 0.16s,
+    color 0.16s;
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #41b1a999;
+  outline-offset: 2px;
+}
+h1 {
+  font-size: 1.93rem;
+  letter-spacing: -1.05px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.31rem;
+  line-height: 1.4;
+  letter-spacing: -0.42px;
+}
+h3 {
+  font-size: 1.07rem;
+  line-height: 1.5;
+  letter-spacing: -0.25px;
+}
+p {
+  line-height: 1.75;
+  color: var(--text);
+}
+small,
+.caseNo,
+time {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 450;
+  line-height: 1.6;
+}
+time,
+bdi {
+  font-variant-numeric: tabular-nums;
+}
+p,
+bdi,
+button,
+label,
+strong,
+.paragraph {
+  overflow-wrap: anywhere;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 21px 0;
+}
+[hidden] {
+  display: none !important;
+}
+.ic {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.row,
+.btn,
+.tag,
+.engine,
+.status,
+.crumb,
+.caseActions,
+.pageTitle,
+.top,
+.logo,
+.profile,
+.docRow,
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row {
+  min-width: 0;
+}
+.tight {
+  gap: 5px;
+}
+.spread {
+  justify-content: space-between;
+}
+.start {
+  align-items: flex-start;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.teal {
+  color: var(--green);
+}
+.btn {
+  min-height: 39px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  justify-content: center;
+  line-height: 1.45;
+  font-weight: 650;
+  font-size: 0.916rem;
+  gap: 7px;
+  max-width: 100%;
+}
+.primary {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 2px 3px #12615016;
+}
+.primary:hover {
+  background: #006453;
+}
+.outline {
+  background: #fff;
+  border-color: #d6e1e6;
+  color: var(--text);
+}
+.soft {
+  background: var(--mint);
+  color: var(--green);
+}
+.soft:hover,
+.outline:hover,
+.ghost:hover {
+  background: #eef7f6;
+  color: var(--green);
+  border-color: #d3ece7;
+}
+.ghost {
+  color: var(--muted);
+  padding: 6px;
+  min-height: 32px;
+}
+.small {
+  font-size: 0.84rem;
+  min-height: 32px;
+  padding: 5px 10px;
+}
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+.danger {
+  color: #a03130;
+  background: #fff3f2;
+  border-color: #f9dddb;
+}
+.danger:hover {
+  background: #ffe5e4;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--nav);
+  color: white;
+  padding: 28px 15px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.logo {
+  gap: 12px;
+  margin: 0 10px;
+  font-size: 1.85rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+}
+.logo small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 450;
+  color: #b8ced2;
+  letter-spacing: 0;
+}
+nav {
+  margin-top: 16px;
+}
+nav small {
+  display: block;
+  color: #93b1bb;
+  margin: 31px 12px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.nav {
+  font-weight: 500;
+  color: #d3e1e6;
+  border-radius: 10px;
+  padding: 13px 12px;
+  width: 100%;
+  margin: 4px 0;
+  font-size: 0.95rem;
+  text-align: start;
+}
+.nav b {
+  font-size: 0.78rem;
+  margin-inline-start: auto;
+  min-width: 22px;
+  border-radius: 7px;
+  background: #194b51;
+  padding: 2px 6px;
+  text-align: center;
+}
+.nav:hover,
+aside .ghost:hover,
+.sidebarHelp:hover {
+  background: #1e444f;
+  color: #fff;
+}
+.nav.chosen {
+  background: #20514f;
+  color: #eafff9;
+  font-weight: 650;
+  box-shadow: inset -3px 0 #38d4b3;
+}
+.chosen .ic {
+  color: #56e1c1;
+}
+.chosen b {
+  background: #34706b;
+}
+footer {
+  margin-top: auto;
+}
+.sidebarHelp {
+  color: #b8ced2;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.profile {
+  padding: 17px 5px 5px;
+  border-top: 1px solid #ffffff1a;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.profile small {
+  display: block;
+  color: #bbced3;
+  font-size: 0.77rem;
+}
+.profile .ghost {
+  margin-inline-start: auto;
+  color: #bbced3;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d5f2ec;
+  color: #175c58;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.workspace {
+  min-width: 0;
+}
+.top {
+  height: 63px;
+  padding: 0 3%;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  justify-content: space-between;
+}
+.crumb {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.crumb i {
+  font-size: 1.4rem;
+  color: #9eabb4;
+  font-style: normal;
+}
+.crumb b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.status,
+.demoFlag {
+  color: #506a74;
+  font-size: 0.82rem;
+  font-weight: 500;
+  gap: 8px;
+  margin-left: 9px;
+}
+.status i {
+  width: 7px;
+  height: 7px;
+  background: #10957c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e1f7f1;
+}
+.demoFlag {
+  border-right: 1px solid var(--line);
+  padding-right: 15px;
+  color: #785719;
+}
+.content {
+  padding: 26px 3% 40px;
+  max-width: 1510px;
+  margin-inline: auto;
+}
+.pageTitle {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.pageTitle p {
+  color: var(--muted);
+  font-size: 0.915rem;
+  margin-top: 3px;
+}
+.pageTitle .primary {
+  min-height: 44px;
+  padding: 11px 19px;
+  font-size: 0.96rem;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+.desk {
+  display: grid;
+  grid-template-columns: clamp(315px, 30.5%, 405px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.queue {
+  position: sticky;
+  top: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 42px);
+}
+#rows {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d7e1e5 transparent;
+}
+.tools {
+  padding: 16px 16px 11px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 9px;
+  gap: 7px;
+  background: #f9fafb;
+  padding: 0 11px;
+}
+.search input {
+  border: 0;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  padding: 9px 0;
+  font-size: 0.87rem;
+}
+.search:focus-within {
+  border-color: var(--green);
+}
+.tabs {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.tabs .btn {
+  background: none;
+  padding: 5px 8px;
+  color: var(--muted);
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 550;
+  min-height: 30px;
+}
+.tabs .btn:hover {
+  background: var(--soft);
+}
+.tabs .on {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 700;
+}
+.caseRow {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 15px 18px 16px;
+  border-top: 1px solid #e8edf0;
+}
+.caseRow.current {
+  background: #edf9f6;
+  box-shadow: inset -4px 0 #0a9983;
+}
+.caseRow:not(.current):hover,
+.docRow:hover {
+  background: #f6fafb;
+}
+.caseRow time,
+.caseRow .caseNo {
+  font-size: 0.77rem;
+}
+.caseRow strong,
+.preview {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.caseRow strong {
+  margin: 6px 0 3px;
+  font-weight: 700;
+  font-size: 0.99rem;
+}
+.preview {
+  margin-bottom: 11px;
+  color: #657987;
+  font-size: 0.865rem;
+}
+.type {
+  font-size: 0.816rem;
+  color: #465f6e;
+  font-weight: 500;
+  gap: 6px;
+}
+.tag,
+.engine {
+  display: inline-flex;
+  line-height: 1.45;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #435e72;
+  background: #f0f4f7;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.tag.open {
+  color: #185e9c;
+  background: #e6f1ff;
+}
+.tag.approved {
+  color: #026851;
+  background: #d8f5eb;
+}
+.tag.urgent {
+  color: #aa3234;
+  background: #ffe8e7;
+}
+.tag.waiting,
+.tag.draft {
+  color: #8d5d06;
+  background: #fff1d4;
+}
+#detail {
+  min-width: 0;
+  scroll-margin: 12px;
+}
+.detail {
+  padding: 21px 24px 0;
+}
+.caseTitle {
+  font-size: 1.5rem;
+  margin: 10px 0 13px;
+}
+.original {
+  padding-bottom: 18px;
+}
+.original > .row {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--muted);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.original p,
+.paragraph p,
+.decision p,
+.evidence p {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.original p {
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: #29414e;
+}
+mark {
+  background: #fff1bd;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 3px;
+}
+.rec {
+  background: #f1fbf8;
+  border: 1px solid #cdece2;
+  border-radius: 12px;
+  padding: 15px 17px;
+  color: #18493f;
+}
+.engine {
+  color: #277361;
+  background: #e1f5ee;
+  gap: 5px;
+}
+.rec > .start {
+  margin: 13px 0 6px;
+  gap: 12px;
+}
+.rec p {
+  color: #446459;
+  font-size: 0.91rem;
+  margin-top: 1px;
+}
+.target {
+  font-size: 1.13rem;
+  color: #006b5a;
+}
+.heroIcon,
+.routeIcon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 39px;
+  width: 39px;
+  border-radius: 11px;
+  color: #087463;
+  background: #e3f7ef;
+}
+.routeIcon {
+  background: white;
+  border: 1px solid #cbebe2;
+}
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  color: #376258;
+  border: 1px solid #d9eee7;
+  line-height: 1.65;
+  text-align: start;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 11px;
+}
+.quote:hover {
+  border-color: #40ad99;
+}
+.quote .ic {
+  color: #249880;
+}
+.quote .ic:last-child {
+  margin-inline-start: auto;
+}
+.factsTop {
+  margin: 18px 0 11px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 17px;
+}
+.fact {
+  position: relative;
+  text-align: start;
+  border: 1px solid #e1e8ed;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+}
+.fact:hover,
+.fact:focus {
+  background: #f6fbfa;
+  border-color: #5bb4a5;
+}
+.fact small {
+  font-size: 0.78rem;
+  padding-left: 13px;
+}
+.fact bdi {
+  font-size: 0.91rem;
+  font-weight: 650;
+  max-width: 100%;
+}
+.fact .ic {
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  color: #99afb8;
+}
+.caseActions {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.caseActions > .row {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.notice,
+.decision {
+  font-size: 0.91rem;
+  border-radius: 10px;
+  display: flex;
+  gap: 9px;
+  background: #edf5fe;
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: #26577e;
+  line-height: 1.6;
+}
+.notice .ic {
+  margin-top: 2px;
+}
+.notice.warn {
+  background: #fff4dd;
+  color: #825109;
+}
+.decision {
+  display: block;
+  background: #e9f9f3;
+  color: #126b5c;
+}
+.decision small {
+  margin-right: 8px;
+}
+.paragraph {
+  margin: 15px 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  scroll-margin: 20px;
+}
+.paragraph.hit {
+  background: #f0faf8;
+  border-color: #9fded4;
+}
+.padded {
+  padding: 23px 25px;
+  margin-bottom: 18px;
+}
+.padded p,
+.padded h2 + small {
+  margin: 9px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.bookGrid,
+.settingsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(285px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.bookGrid > *,
+.settingsGrid > * {
+  min-width: 0;
+}
+.tips .tip {
+  width: 100%;
+  text-align: start;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  font-weight: 500;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  line-height: 1.65;
+}
+.tip .ic {
+  color: var(--green);
+}
+.tip:hover {
+  color: var(--green);
+}
+.tips small {
+  display: block;
+  margin-top: 15px;
+}
+.evidence {
+  padding: 5px 16px;
+  margin: 18px 0;
+  background: #f3faf8;
+  border-right: 3px solid #159880;
+}
+.evidence p {
+  color: var(--ink);
+  font-size: 1.06rem;
+}
+.link {
+  color: var(--green);
+  padding-right: 0;
+  text-align: start;
+  justify-content: flex-start;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.answer .wrap {
+  margin-top: 14px;
+}
+.docRow {
+  width: 100%;
+  padding: 15px 8px;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  text-align: start;
+}
+.docRow:first-of-type {
+  margin-top: 17px;
+}
+.docRow small {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 3px;
+}
+.docRow span:nth-child(2) {
+  flex: 1;
+}
+.docRow > .ic {
+  color: var(--muted);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 20px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+.stat strong {
+  color: var(--green);
+  font-size: 1.65rem;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.stat small {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.log {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 145px 80px minmax(0, 1fr) 60px;
+  padding: 11px 0;
+  font-size: 0.9rem;
+}
+.log b {
+  font-weight: 550;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+input:not([type='checkbox']),
+select,
+textarea {
+  border: 1px solid #d4dfe4;
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 9px;
+  width: 100%;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 6px;
+  font-size: 0.96rem;
+}
+.search input:not([type='checkbox']) {
+  margin: 0;
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  outline: 0;
+  font-size: 0.88rem;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #748993;
+}
+textarea {
+  resize: vertical;
+  min-height: 88px;
+  vertical-align: top;
+}
+form,
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+form .notice,
+form p,
+.group .btn {
+  margin: 0;
+}
+form > .btn {
+  align-self: flex-start;
+}
+form .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 500;
+}
+input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+}
+#testMessage {
+  font-size: 0.9rem;
+  color: var(--green);
+}
+#testMessage:empty {
+  display: none;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 12px 0;
+}
+dialog {
+  width: min(520px, 94vw);
+  max-height: 90dvh;
+  border: none;
+  color: var(--ink);
+  border-radius: 17px;
+  padding: 0;
+  box-shadow: 0 22px 80px #061e3640;
+}
+dialog.wide {
+  width: min(700px, 94vw);
+}
+dialog::backdrop {
+  background: #102f396b;
+  backdrop-filter: blur(3px);
+}
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 23px;
+  background: white;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+}
+dialog section {
+  padding: 22px 24px;
+}
+dialog .paragraph:first-child {
+  margin: 0;
+}
+dialog form > .btn:last-of-type {
+  align-self: stretch;
+}
+.guide p {
+  margin: 7px 0 16px;
+}
+.empty {
+  padding: 55px 18px;
+  text-align: center;
+  color: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+}
+#toast,
+#busy {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  padding: 13px 21px;
+  color: white;
+  box-shadow: 0 8px 28px #122c3f33;
+  font-size: 0.93rem;
+  border-radius: 12px;
+  z-index: 99;
+  pointer-events: none;
+}
+#toast {
+  opacity: 0;
+  transition: opacity 0.25s;
+  max-width: 90vw;
+  width: max-content;
+}
+#toast.show {
+  opacity: 1;
+}
+#toast.bad {
+  background: #9a3431;
+}
+#busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#busy span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff55;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#dialogError:not(:empty),
+#accessError:not(:empty) {
+  padding: 12px;
+  background: #fff2ee;
+  color: #a0342e;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.entry {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 32px 18px;
+  background: radial-gradient(ellipse at bottom left, #dbf4ee, transparent 55%), #f2f7fa;
+}
+.entryPanel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: white;
+  overflow: hidden;
+  width: min(940px, 100%);
+  box-shadow: 0 24px 90px #123d5012;
+}
+.intro {
+  color: white;
+  background: radial-gradient(ellipse at 20% 90%, #116355, transparent 58%), var(--nav);
+  padding: 43px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 35px;
+}
+.intro .logo {
+  margin: 0;
+}
+.intro h1 {
+  font-size: 3.1rem;
+  letter-spacing: -2.4px;
+  line-height: 1.14;
+}
+.intro p {
+  color: #d2e6e8;
+  margin-top: 15px;
+  line-height: 1.8;
+}
+.demoCard {
+  border: 1px solid #ffffff2b;
+  background: #ffffff0c;
+  border-radius: 15px;
+  padding: 20px;
+  color: #7de4cc;
+}
+.demoCard p {
+  color: white;
+  margin: 6px 0 14px;
+}
+.demoCard div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  color: #aef5e6;
+}
+#access {
+  padding: 43px 47px;
+}
+#access h2 {
+  font-size: 1.7rem;
+}
+#access > .btn {
+  align-self: stretch;
+}
+#access p {
+  color: var(--muted);
+  margin-top: -8px;
+}
+@media (min-width: 1600px) {
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+  .detail {
+    padding: 26px 30px 0;
+  }
+  .fact {
+    padding: 13px;
+  }
+  .caseRow {
+    padding: 19px 22px;
+  }
+}
+@media (max-width: 1230px) {
+  .shell {
+    grid-template-columns: 188px minmax(0, 1fr);
+  }
+  aside {
+    padding: 24px 9px 12px;
+  }
+  .nav {
+    font-size: 0.9rem;
+    gap: 7px;
+    padding: 12px 9px;
+  }
+  .content {
+    padding: 23px 2.2% 34px;
+  }
+  .desk {
+    gap: 14px;
+    grid-template-columns: 294px minmax(0, 1fr);
+  }
+  .detail {
+    padding: 16px 17px 0;
+  }
+  .tabs .btn {
+    padding: 5px 6px;
+  }
+  .tools {
+    padding: 13px 11px 9px;
+  }
+  .caseRow {
+    padding: 13px 15px;
+  }
+  .caseActions .btn {
+    padding: 9px 10px;
+    font-size: 0.87rem;
+  }
+  .profile {
+    gap: 6px;
+  }
+  .facts {
+    gap: 6px;
+  }
+  .fact {
+    padding: 8px;
+  }
+  .fact .ic {
+    left: 6px;
+  }
+}
+@media (max-width: 1050px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+  }
+  .logo small,
+  nav small,
+  footer .sidebarHelp,
+  .profile > div,
+  nav b {
+    display: none;
+  }
+  .logo {
+    font-size: 1.35rem;
+    gap: 8px;
+    margin: 0;
+  }
+  .logo svg {
+    width: 31px;
+    height: 31px;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: 4px;
+  }
+  .nav {
+    width: auto;
+    margin: 0;
+    padding: 9px 10px;
+  }
+  .nav.chosen {
+    box-shadow: inset 0 -2px #38d4b3;
+  }
+  .nav .ic {
+    width: 17px;
+  }
+  .profile {
+    padding: 0;
+    border: 0;
+  }
+  footer {
+    margin: 0;
+    margin-right: auto;
+  }
+  .top {
+    height: 47px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk {
+    grid-template-columns: 288px minmax(0, 1fr);
+  }
+  .btn {
+    font-size: 0.9rem;
+  }
+  .intro {
+    padding: 30px;
+  }
+  .pageTitle {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 820px) {
+  :root {
+    font-size: 14px;
+  }
+  aside {
+    flex-wrap: wrap;
+    padding: 10px 14px 6px;
+    gap: 4px;
+  }
+  .logo {
+    font-size: 1.55rem;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 2px;
+  }
+  .nav {
+    padding: 8px 4px;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    text-align: center;
+    font-size: clamp(0.72rem, 2.3vw, 0.86rem);
+  }
+  .nav .ic {
+    width: 19px;
+  }
+  .crumb span,
+  .crumb i,
+  .crumb .ic {
+    display: none;
+  }
+  .top {
+    height: 40px;
+  }
+  .top .ic {
+    width: 16px;
+  }
+  .demoFlag,
+  .status {
+    margin-left: 2px;
+    font-size: 0.75rem;
+  }
+  .demoFlag {
+    padding-right: 7px;
+  }
+  .content {
+    padding: 16px 12px 32px;
+  }
+  .pageTitle h1 {
+    font-size: 1.65rem;
+  }
+  .pageTitle p {
+    font-size: 0.84rem;
+  }
+  .pageTitle .btn {
+    font-size: 0.87rem;
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 9px 11px;
+  }
+  .desk,
+  .settingsGrid,
+  .bookGrid {
+    display: block;
+  }
+  .queue {
+    position: static;
+    max-height: none;
+    margin-bottom: 13px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+  }
+  .tools .search {
+    flex: 1;
+    min-width: 190px;
+  }
+  .tabs {
+    margin: 0;
+    gap: 5px;
+  }
+  .tabs .btn {
+    padding: 5px 8px;
+  }
+  .caseRow {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: min(73vw, 275px);
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .caseRow > span,
+  .caseRow strong {
+    width: 100%;
+    margin: 0;
+  }
+  .caseRow .preview {
+    display: none;
+  }
+  .caseRow.current {
+    box-shadow: inset 0 -3px #0a9983;
+  }
+  #rows {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 10px 10px;
+  }
+  .detail {
+    padding: 13px 14px 0;
+  }
+  .rec {
+    padding: 12px;
+  }
+  .caseTitle {
+    font-size: 1.35rem;
+  }
+  .factsTop {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .caseActions {
+    gap: 9px;
+  }
+  .padded {
+    padding: 17px;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .stat {
+    padding: 13px;
+    gap: 3px;
+  }
+  .stat strong {
+    font-size: 1.4rem;
+  }
+  .log {
+    grid-template-columns: 100px 43px minmax(0, 1fr) 35px;
+    font-size: 0.8rem;
+  }
+  .log time {
+    font-size: 0.75rem;
+  }
+  .docRow {
+    gap: 9px;
+  }
+  .docRow .heroIcon {
+    display: none;
+  }
+  .entryPanel {
+    display: block;
+    max-width: 500px;
+  }
+  .intro {
+    padding: 20px;
+  }
+  .intro > div:not(.logo) {
+    display: none;
+  }
+  #access {
+    padding: 27px 22px;
+  }
+  .entry {
+    padding: 15px;
+  }
+  dialog section {
+    padding: 18px;
+  }
+  dialog header {
+    padding: 13px 18px;
+  }
+}
+@media (max-width: 420px) {
+  .crumb {
+    display: none;
+  }
+  .top {
+    justify-content: center;
+  }
+  .caseActions .row {
+    width: 100%;
+  }
+  .caseActions .row .btn {
+    flex: 1;
+    padding: 9px 4px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav span {
+    line-height: 1.2;
+  }
+  .type {
+    font-size: 0.78rem;
+  }
+  .caseNo {
+    font-size: 0.78rem;
+  }
+  .detail .tag {
+    padding: 4px 6px;
+  }
+  .factsTop small {
+    font-size: 0.78rem;
+  }
+  .caseRow {
+    width: 78vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+dialog.working header:after {
+  content: 'מעבד את הבקשה…';
+  font-size: 0.86rem;
+  color: var(--green);
+  font-weight: 600;
+}
+dialog.working button {
+  cursor: wait;
+  opacity: 0.65;
+}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><span></span><strong>מעבד את הבקשה…</strong></div>
+<noscript>יש להפעיל JavaScript בדפדפן.</noscript>
+<script>'use strict';
+const demoBackend=(()=>{
+const {analyzeLocal,DEFAULT_ROUTES}=(()=>{// Local, deterministic triage. All findings retain offsets into the ORIGINAL
+// UTF-16 string. Normalization is used only to look up words, never for display.
+const route = (id, name, description, words) => ({
+  id,
+  name,
+  description,
+  keywords: words.split('|'),
+});
+
+const DEFAULT_ROUTES = [
+  route(
+    'it',
+    'תמיכה במחשוב',
+    'ציוד מחשוב, תקשורת, תוכנות וגישה למערכות',
+    'מחשוב|מחשב|מחשבים|לפטופ|מקרן|מקרנים|מדפסת|מדפסות|הדפסה|התחברות לפורטל|סורק|מסך|כבל HDMI|מקלדת|עכבר|עמדת מחשב|טאבלט|אינטרנט|רשת אלחוטית|רשת תקשורת|רשת המחשוב|חיבור לרשת|רשת המחשבים|נתב|ראוטר|Wi-Fi|wifi|וייפיי|וויפי|שרת|סיסמה|סיסמא|הרשאות|חשבון משתמש|דואר אלקטרוני|תיבת הדואר|תוכנה|כניסה למערכת|להתחבר למערכת|לא מצליח להתחבר|לא מצליחה להתחבר|אופיס|Teams|Zoom',
+  ),
+  route(
+    'facilities',
+    'אחזקת מבנים',
+    'הכיתות, המבנה, התחזוקה והתשתיות הפיזיות',
+    'מזגן|מזגנים|מיזוג|מזגני|נזילת מים|נזילה|נזילות|רטיבות|הצפה|דליפת מים|דליפה מהתקרה|צינור|צנרת|ברז|ביוב|סתימה|אסלה|כיור|חלון|תריס|תריסים|חלונות|דלתות|דלת|מנעול|חשמל|תאורה|תקרה|ריצוף|ריהוט|שקע|תיקון שער|תחזוקה|אחזקה|ניקיון',
+  ),
+  route(
+    'transport',
+    'הסעות תלמידים',
+    'קווי הסעה, איסוף, תחנות וליווי בהסעות',
+    'הסעה|הסעות|הסעת תלמידים|הסעת ילדים|הסעת הבוקר|אוטובוס|מיניבוס|תחנת איסוף|תחנת האיסוף|שעת האיסוף|נהג ההסעה|מלווה בהסעה|מסלול הנסיעה',
+  ),
+  route(
+    'payroll',
+    'שכר ונוכחות',
+    'תלושי שכר, שעות עבודה, דיווחי נוכחות ותשלומים לעובדים',
+    'משכורת|משכורות|שכר|תלוש|תלושים|תלוש שכר|תלוש השכר|ניכוי|ניכויים|שעות נוספות|גמול השתלמות|ימי חופשה|ימי מחלה|דוח נוכחות|דוח הנוכחות|דיווח נוכחות|דיווח שעות|שעון נוכחות|החזר נסיעות|דמי הבראה|טופס 106|טופס 101',
+  ),
+  route(
+    'registration',
+    'רישום ושיבוץ',
+    'רישום למוסדות חינוך, שיבוץ ומעבר בין מוסדות',
+    'רישום|הרשמה|לרשום|להירשם|שיבוץ|לשבץ|משובץ|משובצת|לשיבוץ|שובץ|שובצה|שובצו|שיבצו|בקשת העברה|מעבר בית ספר|מעבר בין בתי ספר|אזור רישום|שיבוצו|שיבוצה|ערעור על השיבוץ',
+  ),
+  route(
+    'safety',
+    'בטיחות וביטחון',
+    'מפגעים, סיכוני בטיחות ואבטחת מוסדות',
+    'בטיחות|מפגע|אבטחה|מאבטח|מאבטחת|מיגון|מרחב מוגן|מקלט|גלאי עשן|מערכת גילוי אש|גדר פרוצה|שער פרוץ|תרגיל חירום',
+  ),
+  route('general', 'בירור ראשוני', 'בדיקת עובד כאשר חסרים פרטים או נדרשים כמה גורמים', ''),
+].map((r) => ({ ...r, keywords: r.keywords.filter(Boolean) }));
+
+// Signals for immediate human review, NOT a severity diagnosis. They remain
+// active if an administrator edits or removes a route.
+const HAZARDS =
+  'סכנה|מסוכן|מסוכנת|סכנת נפילה|סכנת חיים|סכנת התחשמלות|התחשמלות|התחשמל|התחשמלה|התחשמלו|מכת חשמל|קצר חשמלי|חוט חשוף|חוטי חשמל חשופים|חוטים חשופים|חוט חשמל חשוף|כבל חשמל חשוף|כבל חשוף|חשמל חשוף|שקע שבור|שקע חשוף|שקע שרוף|שקע מעלה עשן|ניצוצות|שריפה|שרפה|דליקה|עולה באש|עשן|ריח שרוף|ריח של שריפה|פליטת עשן|מים על שקע|מים לשקע|מים על לוח החשמל|מים ללוח החשמל|דליפת גז|ריח גז|ריח של גז|ריח חריף של גז|ריח חזק של גז|ריח חלש של גז|ריח קל של גז|ריח חריג של גז|מריחים גז|מריח גז|מריחה גז|חשד לדליפת גז|תקרה קורסת|קריסת תקרה|מעקה שבור|זכוכית שבורה|נפצע|נפצעה|נפגעים|אלימות|איום|תקיפה|חפץ חשוד|ילד נעול|ילדה נעולה|ילד לכוד|ילדה לכודה|ילד ננעל|ילדה ננעלה|תלמיד ננעל|תלמידה ננעלה|ילד נשכח|ילדה נשכחה|מצב חירום'.split(
+    '|',
+  );
+const PRIORITY =
+  'דחוף|דחופה|דחופים|בדחיפות|מיידי|מיידית|מיידי ביותר|טיפול מיידי|באופן מידי|מקרה חירום'.split('|');
+const GENERAL = 'general';
+
+function normalize(word) {
+  return word
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\p{M}"׳״’‘']/gu, '');
+}
+
+function variants(word) {
+  // Only recognized Hebrew proclitics, and only before a word, never inside it.
+  const keys = [word];
+  if (/^[א-ת]/u.test(word)) {
+    for (const length of [1, 2, 3, 4]) {
+      if (word.length - length < 2) break;
+      if (/^ו?(?:כש|ש)?[בכלמה]?ה?$/u.test(word.slice(0, length))) keys.push(word.slice(length));
+    }
+  }
+  return keys;
+}
+
+function tokenize(text) {
+  const words = [];
+  const pattern = /[\p{L}\p{N}][\p{L}\p{N}\p{M}"׳״’‘']*/gu;
+  let previous = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index,
+      end = start + match[0].length;
+    const key = normalize(match[0]);
+    const gap = text.slice(previous, start);
+    words.push({
+      start,
+      end,
+      key,
+      keys: variants(key),
+      boundary: /[^ \t\-־‐‑–—\u00a0\u200e\u200f]/u.test(gap),
+    });
+    previous = end;
+  }
+  return words;
+}
+
+function phraseIndex(routes) {
+  const index = new Map();
+  const add = (type, id, phrase) => {
+    const terms = tokenize(phrase).map((t) => t.key);
+    if (!terms.length) return;
+    const group = index.get(terms[0]) || [];
+    group.push({ type, id, terms });
+    index.set(terms[0], group);
+  };
+  for (const r of routes) {
+    if (r.id !== GENERAL) for (const word of r.keywords) add('topic', r.id, word);
+  }
+  for (const word of HAZARDS) add('hazard', 'safety', word);
+  for (const word of PRIORITY) add('priority', null, word);
+  return index;
+}
+
+// Avoid redirecting a report to a team merely because the writer ruled it
+// out. Absence of a *service* (e.g. אין אינטרנט) is itself a report.
+function incidental(words, start, end, type) {
+  const preceding = [];
+  for (let i = start; i > 0 && !words[i].boundary && preceding.length < 6; i--) {
+    if (/^(?:אבל|אלא|אך|ועדיין|לעומת|ויש)$/u.test(words[i - 1].key)) break;
+    preceding.unshift(words[i - 1].key);
+  }
+  const following = [];
+  for (let i = end + 1; i < words.length && !words[i].boundary && following.length < 4; i++) {
+    following.push(words[i].key);
+  }
+  const left = preceding.join(' '),
+    right = following.join(' ');
+  if (
+    /(?:^| )ו?לא (?:מדובר|מדברים|התכוונתי) (?:ב?תקלה|ב?בעיה|ב?שאלה|ב?פנייה|ב?נושא)(?: של| על| לגבי| עם)?$/u.test(
+      left,
+    )
+  )
+    return true;
+  if (
+    /(?:^| )(?:ו?לא (?:מדובר|קשור|קשורה|שייך|שייכת|נוגע|נוגעת)(?: ל| ב)?|(?:ו?אין|ללא|לא קיימת) (?:שום )?(?:בעיה|תקלה|קשר|צורך|סימן|חשש)(?: עם| של| ב)?|שללנו|נשלל|נשללה|אל (?:תעבירו|תנתבו|תשלחו)(?: את (?:זה|הפנייה|הפניה))?)$/u.test(
+      left,
+    )
+  )
+    return true;
+  if (
+    /^(?:הוא |היא |כבר )?(?:תקין|תקינה|תקינים|תקינות|בסדר|טופלה|טופל|תוקן|תוקנה|פועל היטב|פועלת היטב|עובד כרגיל|עובדת כרגיל|ללא תקלה|נשללה|נשלל|לא קיים|לא קיימת)(?: |$)/u.test(
+      right,
+    )
+  )
+    return true;
+  if (
+    type !== 'topic' &&
+    /(?:^| )(?:ו?אין|ו?לא|ו?ללא|אינו|אינה|אין כאן|ללא כל|אין שום|לא היתה|לא הייתה|לא היה|אין סימני|אין סימנים של|אין חשש(?: ל)?|אין עדות(?: ל)?|לא נצפו|לא נצפה|נשללה האפשרות של|תרגיל|גלאי|גלאים לגילוי|נוהל|מערכת גילוי|הדרכת|תרגול|מניעת|גילוי|כיבוי)$/u.test(
+      left,
+    )
+  )
+    return true;
+  if (
+    type !== 'topic' &&
+    /^(?:לא נשקפת|חלפה|הוסרה|נשללה|מזויפת|שווא|כובתה|הסתיימה)(?: |$)/u.test(right)
+  )
+    return true;
+  // In a statement of possession a device can be background context rather
+  // than the subject. Indicators of a malfunction retain the candidate.
+  if (
+    type === 'topic' &&
+    /(?:^| )יש (?:לי|לנו|להם|לה|לו)$/u.test(left) &&
+    words[start].keys.some((k) => /^(?:מחשב|לפטופ|טאבלט|מדפסת)$/u.test(k)) &&
+    /^(?:בבית|בעבודה|משלי|פרטי|אישי|נייד|נייח)(?: |$)/u.test(right) &&
+    !/(?:בעיה|תקלה|מקולקל|תקול|שבור|לא |אינו |תקוע)/u.test(right)
+  )
+    return true;
+  if (
+    type === 'topic' &&
+    words[start].keys.includes('שכר') &&
+    /^(?:לימוד|דירה|דירות|דירת|טרחה)(?: |$)/u.test(right)
+  )
+    return true;
+  if (type === 'topic' && words[start].keys.includes('מחשבים') && /(?:חדר|מעבדת|כיתת)$/u.test(left))
+    return true;
+  return false;
+}
+
+function eventsFor(text, words, routes) {
+  const index = phraseIndex(routes),
+    events = [];
+  let excludedUntil = -1;
+  for (let i = 0; i < words.length; i++) {
+    for (const key of words[i].keys)
+      for (const phrase of index.get(key) || []) {
+        const j = i + phrase.terms.length - 1;
+        if (j >= words.length) continue;
+        if (
+          !phrase.terms.every(
+            (term, n) => n === 0 || (!words[i + n].boundary && words[i + n].keys.includes(term)),
+          )
+        )
+          continue;
+        if (j <= excludedUntil) continue;
+        if (incidental(words, i, j, phrase.type)) {
+          // A denied multi-word hazard may include a shorter trigger.
+          if (phrase.type === 'hazard') excludedUntil = Math.max(excludedUntil, j);
+          continue;
+        }
+        const start = words[i].start,
+          end = words[j].end;
+        events.push({ ...phrase, start, end, value: text.slice(start, end) });
+      }
+  }
+  return events;
+}
+
+// Choose a sentence as supporting evidence. For unusually long, unpunctuated
+// text return a short *contiguous* excerpt without an inserted ellipsis.
+function evidence(text, start, end) {
+  const floor = Math.max(0, start - 72),
+    ceiling = Math.min(text.length, end + 96);
+  let a = start,
+    b = end;
+  const boundary = (i) =>
+    /[!?;\n\r]/u.test(text[i]) ||
+    (text[i] === '.' && !(/\d/u.test(text[i - 1]) && /\d/u.test(text[i + 1])));
+  while (a > floor && !boundary(a - 1)) a--;
+  while (b < ceiling && !boundary(b)) b++;
+  if (b < text.length && boundary(b) && !/[\n\r]/u.test(text[b])) b++;
+  if (a === floor && a > 0 && !/\s/u.test(text[a - 1])) {
+    while (a < start && !/\s/u.test(text[a])) a++;
+  }
+  if (b === ceiling && b < text.length && !/\s/u.test(text[b])) {
+    while (b > end && !/\s/u.test(text[b - 1])) b--;
+  }
+  return text.slice(a, b).trim();
+}
+
+const STOP_WORD =
+  /^(?:את|אל|של|על|אבל|אצל|יש|ויש|אין|ואין|היה|הייתה|היתה|הם|היא|הוא|עם|גם|כבר|אני|אנחנו|לא|נא|צריך|צריכה|צריכים|מבקש|מבקשת|דיווח|דיווחו|מצאו|נמצא|קיים|קיימת|מול|ליד|לאחר|החל|כל|מאז|עד|היום|אתמול|מחר|עכשיו|הבוקר|הערב|חסרות|חסר|חסרה|לאחרונה|מספר|שבו|שבה|שלנו|הבא|התלמידים|הילדים|ללא|שוב|מדווחים|בשנת|בן|בת|ממתינים|אנו|לומד|לומדת|בבקשה|קרתה|נתקלנו|מתקיים|התקלקל|התקלקלה|הפסיק|הפסיקה|ניתן|דורש|צריך|נדרשת|מושבת|מושבתת|הגיע|הגיעה|מגיע|מגיעה|מתחיל|מתחילה|התחיל|התחילה|נשבר|נשברה|נשפך|מטפטף|נפל|נפלה|נשאר|נשארה|נדלק|נכבה|עובד|עובדת|מופיע|מופיעה|מלא|אבקש)$/u;
+const PLACE_STOP =
+  /^(?:אחר|אחרת|מרוחק|מרוחקת|חדש|חדשה|לפני|קרוב|קרובה|דחוף|דחופה|מקומי|בשכונה|ילדים|רוצה|רוצים|שמעוניינים|כיתה|כיתות|חדר|מעבדה|קומה|שער|כניסה|רחוב|שדרות|דרך|ביהס|בית|ספר|ביתספר|תיכון|מקיף|גן|מעון|חטיבה|הנהלה|תאריך|שעה|קו|תחנה|בעיה|תקלה|מחשב|מקרן|עמדה|מזגן|מדפסת|אינטרנט|הסעה|רישום|שיבוץ|דליפה|נזילה|סכנה|חוט|דלת|חשמל|שקע|ריח|חצר|שיעור|שירותים|צוות|רשת|מסך|סיסמה|סיסמא)$/u;
+const MONTH = /^(?:ינואר|פברואר|מרס|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)$/u;
+
+function extract(text, words, hits, selected, alert, ambiguous) {
+  const items = [],
+    seen = new Set();
+  const add = (key, label, start, end) => {
+    if (seen.has(key) || end <= start) return;
+    const value = text.slice(start, end),
+      quote = evidence(text, start, end);
+    if (!quote.includes(value)) return;
+    seen.add(key);
+    items.push({ label, value, quote });
+  };
+  const topic = hits.find((h) => h.id === selected) || hits[0];
+  if (topic) add('topic', ambiguous ? 'נושא ראשון' : 'נושא הפנייה', topic.start, topic.end);
+  if (ambiguous && topic) {
+    const other = hits.find((h) => h.id !== topic.id);
+    if (other) add('other', 'נושא נוסף', other.start, other.end);
+  }
+  if (alert && alert !== topic)
+    add(
+      'priority',
+      alert.type === 'hazard' ? 'סימן לסיכון' : 'בקשת דחיפות',
+      alert.start,
+      alert.end,
+    );
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i],
+      next = words[i + 1];
+    const has = (key) => w.keys.includes(key);
+    const includes = (re) => w.keys.some((v) => re.test(v));
+    if (includes(MONTH) && !(w.key === 'מאי' && words[i - 1]?.keys.includes('גן'))) {
+      add(
+        'month',
+        'חודש',
+        w.start,
+        next && !next.boundary && /^20\d\d$/u.test(next.key) ? next.end : w.end,
+      );
+    }
+    if (includes(/^(?:היום|אתמול|מחר|שלשום|הבוקר|הערב|הצהריים)$/u)) {
+      add('relative', 'מועד שצוין', w.start, w.end);
+    }
+    if (includes(/^(?:מזכירות|מסדרון|ספרייה|ספריה|חצר|מעבדה|מטבח|מדרגות|מקלט|מחסן)$/u)) {
+      if (!has('מעבדה') || !next || next.boundary || !/^\d/u.test(next.key))
+        add('zone', 'מקום שצוין', w.start, w.end);
+    }
+    if (selected === 'it' && includes(/^(?:ניסינו|ניסיתי|החלפתי|החלפנו|בדקתי|בדקנו)$/u)) {
+      let j = i;
+      while (j + 1 < words.length && !words[j + 1].boundary && words[j + 1].end - w.start < 96) j++;
+      if (j > i) add('attempt', 'מה כבר נוסה', w.start, words[j].end);
+    }
+    if (!next || next.boundary) continue;
+    if (
+      selected === 'payroll' &&
+      next.keys.includes('שעות') &&
+      /^(?:\d{1,3}|שתי|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר)$/u.test(w.key)
+    ) {
+      const overtime = !words[i + 2]?.boundary && words[i + 2]?.keys.includes('נוספות');
+      add('hours', 'שעות שצוינו', w.start, overtime ? words[i + 2].end : next.end);
+    }
+    if (
+      includes(/^(?:לפני|במשך|כבר)$/u) &&
+      /^(?:שעה|שעות|שעתיים|יום|יומיים|שבוע|שבועיים|חודש|חודשיים)$/u.test(next.key)
+    )
+      add('duration', 'משך או מועד', w.start, next.end);
+    if (
+      includes(/^(?:לפני|במשך|כבר)$/u) &&
+      words[i + 2] &&
+      !words[i + 2].boundary &&
+      /^(?:דקות|שעות|ימים|שבועות|חודשים)$/u.test(words[i + 2].key)
+    )
+      add('duration', 'משך או מועד', w.start, words[i + 2].end);
+    const numberAt = i + (['מס', 'מספר'].includes(next.key) ? 2 : 1);
+    const number = words[numberAt];
+    if (number && !number.boundary) {
+      if (has('קו') && /^\d{1,4}[א-תa-z]?$/u.test(number.key))
+        add('line', 'קו הסעה', w.start, number.end);
+      if (
+        includes(/^(?:כיתה|כתה|חדר|מעבדה|קומה|כיתת|מעבדת)$/u) &&
+        /^(?:\d{1,4}[א-תa-z]?|[א-ט]|י[אב]?|[א-ט]\d|י[אב]?\d|מורים|מחשבים|מוזיקה|מדעים|ישיבות|קרקע|ראשונה|שנייה|שלישית)$/u.test(
+          number.key,
+        )
+      ) {
+        add('room', 'כיתה או חדר', w.start, number.end);
+      }
+    }
+    const school = has('בית') && next.keys.includes('ספר');
+    const institution = school || includes(/^(?:ביהס|ביס|תיכון|מקיף|גן|מעון)$/u);
+    const street = has('רחוב') || has('שדרות');
+    if (institution || street) {
+      const from = i + (school ? 2 : 1);
+      let last = from - 1;
+      while (last + 1 < Math.min(words.length, from + (street ? 4 : 3))) {
+        const v = words[last + 1];
+        if (
+          v.boundary ||
+          STOP_WORD.test(v.key) ||
+          v.keys.some((k) => PLACE_STOP.test(k)) ||
+          !/^(?:[א-תa-z]{1,20}|\d{1,4}[א-ת]?)$/u.test(v.key)
+        )
+          break;
+        last++;
+        if (/^\d/u.test(v.key) || (v.key.length === 1 && !street)) break;
+      }
+      if (last >= from)
+        add(street ? 'street' : 'site', street ? 'כתובת' : 'מוסד חינוכי', w.start, words[last].end);
+    }
+    if (
+      includes(/^(?:שער|חצר|תחנת|חדר|כניסה|חניית)$/u) &&
+      next.keys.some((k) =>
+        /^(?:כניסה|הסעות|איסוף|מורים|ראשי|ראשית|אחורית|גן|רכב|ספורט|מחשבים)$/u.test(k),
+      )
+    ) {
+      if (!seen.has('room') || !has('חדר')) add('zone', 'מקום שצוין', w.start, next.end);
+    }
+  }
+  const clock = /(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)/u.exec(text);
+  if (clock) add('clock', 'שעה', clock.index, clock.index + clock[0].length);
+  const date =
+    /(?<!\d)(?:0?[1-9]|[12]\d|3[01])[./-](?:0?[1-9]|1[0-2])(?:[./-](?:20)?\d\d)?(?!\d)/u.exec(text);
+  if (date) add('date', 'תאריך שצוין', date.index, date.index + date[0].length);
+  if (selected === 'payroll' && !seen.has('month')) {
+    const month = /(?<!\d)(?:0?[1-9]|1[0-2])[./-]20\d\d(?!\d)/u.exec(text);
+    if (month) add('month', 'חודש', month.index, month.index + month[0].length);
+  }
+  return { facts: items, seen };
+}
+
+function nextSteps(routeId, seen, hazard, ambiguous) {
+  const details = [];
+  const ask = (needed, label, question) => {
+    if (needed) details.push([label, question]);
+  };
+  const place = seen.has('site') || seen.has('street');
+  const specific = seen.has('room') || seen.has('zone');
+  if (hazard) {
+    ask(!place, 'שם המוסד או כתובת', 'באיזה מוסד או באיזו כתובת נמצא המפגע?');
+    ask(!specific, 'מיקום המפגע', 'היכן בדיוק נמצא המפגע?');
+    return {
+      missing: details.map(([label]) => label),
+      followUp: 'יש להעביר מיד לבדיקת גורם אחראי לפי נוהל החירום המקומי, בלי להמתין להשלמת פרטים.',
+    };
+  }
+  if (ambiguous) {
+    ask(true, 'הפרדה בין הנושאים', 'האם מדובר בתקלה אחת או בשתי פניות שדורשות טיפול נפרד?');
+  } else if (routeId === 'general') {
+    ask(true, 'מהות הבקשה', 'באיזה עניין נדרש טיפול ומה תרצו שיקרה כעת?');
+  } else if (['it', 'facilities', 'safety'].includes(routeId)) {
+    ask(!place, 'שם המוסד או כתובת', 'באיזה מוסד או באיזו כתובת נדרש הטיפול?');
+    ask(!specific, 'מיקום מדויק', 'באיזה חדר או אזור מדובר?');
+  } else if (routeId === 'transport') {
+    ask(!seen.has('line'), 'מספר קו ההסעה', 'מה מספר קו ההסעה?');
+    ask(!seen.has('street'), 'תחנת האיסוף', 'מה כתובת תחנת האיסוף?');
+    ask(!seen.has('clock'), 'שעת האיסוף', 'באיזו שעה נקבע האיסוף?');
+  } else if (routeId === 'payroll') {
+    ask(!seen.has('month'), 'חודש הדיווח', 'לאיזה חודש מתייחס הבירור?');
+  } else if (routeId === 'registration') {
+    ask(!seen.has('site'), 'שם המוסד', 'לאיזה מוסד מתייחסת הבקשה?');
+    ask(!seen.has('room'), 'שכבת גיל', 'באיזו שכבת גיל מדובר?');
+  }
+  return { missing: details.map(([label]) => label), followUp: details[0]?.[1] || '' };
+}
+
+function analyzeLocal(text, routes = DEFAULT_ROUTES) {
+  if (typeof text !== 'string') throw new TypeError('נדרש טקסט של פנייה');
+  const words = tokenize(text);
+  const inputs = routes.map((r) => ({ ...r, keywords: r.keywords ?? [] }));
+  const byId = new Map(inputs.map((r) => [r.id, r.name]));
+  const events = eventsFor(text, words, inputs).sort((a, b) => a.start - b.start || b.end - a.end);
+  const hazard = events.find((e) => e.type === 'hazard');
+  const alert = hazard || events.find((e) => e.type === 'priority');
+  // Repetition never increases priority. Unknown or competing teams require review.
+  const hits = [],
+    ids = new Set();
+  if (hazard && byId.has('safety')) {
+    hits.push(hazard);
+    ids.add('safety');
+  }
+  for (const e of events) {
+    if (e.type !== 'topic' || ids.has(e.id)) continue;
+    ids.add(e.id);
+    hits.push(e);
+  }
+  const ambiguous = hazard ? !byId.has('safety') : hits.length !== 1;
+  const routeId = ambiguous ? GENERAL : hits[0].id;
+  const alternatives = [...ids].filter((id) => id !== routeId).slice(0, 4);
+  const quoteEvents = hits.slice(0, 4);
+  if (alert) quoteEvents.unshift(alert);
+  const quotes = [...new Set(quoteEvents.map((e) => evidence(text, e.start, e.end)))];
+  const { facts, seen } = extract(text, words, hits, routeId, alert, hits.length > 1 && !hazard);
+  const clues = hits.slice(0, 2).map((h) => '״' + h.value + '״');
+  let reason;
+  if (hazard) {
+    reason = 'הביטוי ״' + hazard.value + '״ מצריך בדיקת בטיחות מיידית של עובד מוסמך.';
+  } else if (!hits.length) {
+    reason = 'לא נמצא בטקסט ביטוי שמאפשר להציע גורם מטפל בביטחון. נדרש בירור אנושי.';
+  } else if (ambiguous) {
+    reason =
+      'הביטויים ' + clues.join(' ו־') + ' מתאימים ליותר מתחום אחד. כדאי לברר אם נדרש טיפול נפרד.';
+  } else {
+    reason = 'הביטוי ' + clues[0] + ' מופיע בפנייה ומתאים לתחום ' + byId.get(routeId) + '.';
+  }
+  const steps = nextSteps(routeId, seen, hazard, !hazard && hits.length > 1);
+  return {
+    routeId,
+    alternatives,
+    reason,
+    quotes,
+    facts,
+    ...steps,
+    urgent: Boolean(alert),
+    ambiguous,
+  };
+}
+
+return {analyzeLocal,DEFAULT_ROUTES};})();
+
+const {SAMPLE_DOCS,sectionsOf,retrieve,verifyEvidence}=(()=>{// The examples are fictional. No municipality or school issued these documents.
+const SAMPLE_DOCS = [
+  {
+    title: 'טיפול בתקלות בכיתת מחשבים (הדגמה בלבד)',
+    version: '1.0',
+    body: `בדיווח לצוות התמיכה על תקלה בכיתת מחשבים מציינים את שם בית הספר, מספר החדר, מספרי העמדות שנפגעו, שעת תחילת התקלה ותיאור קצר של הבעיה. אם המחשבים אינם עובדים במהלך שיעור, מציינים גם אם השיעור הופסק. אם מצרפים צילום מסך, מסתירים בו שמות תלמידים ופרטי כניסה.
+
+אם אין חיבור לרשת בכמה עמדות בכיתת המחשבים, פותחים פנייה אחת לצוות המחשוב ומציינים כמה עמדות מושבתות. מציינים גם אם יש חיבור לרשת בעמדת המורה.
+
+לאיפוס סיסמה פונים לצוות המחשוב דרך טופס התמיכה. אין לצרף סיסמאות לפנייה או לשלוח אותן בדואר אלקטרוני.`,
+  },
+  {
+    title: 'שינוי תחנה ודיווח על איחור בהסעות תלמידים (הדגמה בלבד)',
+    version: '1.0',
+    body: `בקשה לשינוי תחנת האיסוף של ההסעה מגישים לרכזת ההסעות בבית הספר בטופס שינוי תחנה. מציינים בטופס את קו ההסעה, התחנה הנוכחית, התחנה המבוקשת ותאריך תחילת השינוי.
+
+אין לעבור לתחנת איסוף אחרת בלי אישור בכתב מרכזת ההסעות. עד לקבלת האישור יש לעלות להסעה בתחנה הקיימת.
+
+אם ההסעה מאחרת, מדווחים לרכזת ההסעות על האיחור ומציינים את מספר הקו, תחנת האיסוף ושעת ההגעה המתוכננת.`,
+  },
+  {
+    title: 'דיווח על מפגע במבנה בית הספר (הדגמה בלבד)',
+    version: '1.0',
+    body: `בדיווח על מפגע במבנה בית הספר מציינים את שם המבנה, הקומה והמיקום המדויק ומתארים את המפגע. על נזילת מים במסדרון מדווחים לאב הבית ולמזכירות בית הספר.
+
+בדיווח על חלון שבור מציינים את מספר החדר ואת מיקום החלון ומעבירים את הפנייה לאב הבית. אם הכיתה תפוסה, מעדכנים גם את המורה האחראי.
+
+לבדיקת מצב הטיפול במפגע פונים למזכירות עם מספר הפנייה המקורית. המזכירות מעדכנת את המדווח עם סיום התיקון.`,
+  },
+  {
+    title: 'מעקב אחר בקשת רישום לבית ספר (הדגמה בלבד)',
+    version: '1.0',
+    body: `לבדיקת מצב בקשת הרישום לבית ספר מזינים את מספר האסמכתה במסך ״מעקב אחר בקשות״ במערכת הרישום. אישור קבלת הבקשה אינו אישור שיבוץ.
+
+אם חסר מסמך בבקשת הרישום, פותחים את הבקשה המקורית ובוחרים באפשרות ״השלמת מסמכים״. אין להגיש בקשת רישום נוספת עבור אותו תלמיד.
+
+הודעת שיבוץ מופיעה באזור האישי במערכת הרישום לאחר השלמת בדיקת המסמכים. לקבלת עותק של הודעת השיבוץ בוחרים באפשרות ״הורדת אישור״.`,
+  },
+];
+
+// Index normalized forms, but return untouched contiguous text with stable numbering.
+const MAX_SECTION = 1200;
+function sectionsOf(body) {
+  if (typeof body !== 'string') return [];
+  const sections = [];
+  for (let paragraph of body.split(/\r?\n(?:[ \t]*\r?\n)+/u)) {
+    paragraph = paragraph.trim();
+    while (paragraph) {
+      let end = paragraph.length;
+      if (end > MAX_SECTION) {
+        const head = paragraph.slice(0, MAX_SECTION + 1);
+        const sentence = [...head.matchAll(/[.!?…]\s|\n/g)].at(-1);
+        const space = [...head.matchAll(/\s/gu)].at(-1);
+        end = sentence && sentence.index >= 300 ? sentence.index + 1 : space?.index || MAX_SECTION;
+        end = Math.min(end, MAX_SECTION);
+        if (/[\ud800-\udbff]/.test(head[end - 1])) end--;
+      }
+      sections.push({ number: sections.length + 1, text: paragraph.slice(0, end).trimEnd() });
+      paragraph = paragraph.slice(end).trimStart();
+    }
+  }
+  return sections;
+}
+
+// Explicit equivalences first. Do not apply a stemmer to display text or citations.
+const groups = [
+  'מחשב מחשבים מחשוב מיחשוב',
+  'כיתה כיתת כיתות',
+  'עמדה עמדת עמדות',
+  'חדר חדרים',
+  'תקלה תקלת תקלות בעיה בעיית בעית בעיות',
+  'רשת אינטרנט wifi וייפיי',
+  'סיסמה סיסמא סיסמאות סיסמות',
+  'איפוס לאפס מאפסים',
+  'חיבור להתחבר מתחבר מתחברת מתחברים',
+  'צילום צילומי',
+  'הסעה הסעות הסעת',
+  'תחנה תחנת תחנות',
+  'הגעה הגעת',
+  'קו קווים',
+  'איחור איחורים מאחר מאחרת מאחרות איחרה מתעכבת',
+  'שינוי לשנות משנים שינויים החלפה להחליף מחליפים',
+  'מעבר לעבור עוברים להעביר מעבירים',
+  'אישור אישורים',
+  'מפגע מפגעים',
+  'מבנה מבנים בניין בנין בניינים',
+  'נזילה נזילת נזילות דליפה דליפת דולף דולפים נוזלים נוזל',
+  'מסדרון מסדרונות',
+  'חלון חלונות',
+  'שבור שבורה נשבר שבר',
+  'רישום הרשמה להירשם נרשמים לרשום רושמים',
+  'שיבוץ שיבוצים',
+  'מסמך מסמכים',
+  'חסר חסרה חסרים חסרות',
+  'השלמה השלמת להשלים משלימים',
+  'מצב סטטוס מעקב לעקוב',
+  'בדיקה בדיקת לבדוק בודקים',
+  'תלמיד תלמידה תלמידים תלמידות',
+  'פנייה פניות פניה לפנות פונים',
+  'דיווח לדווח מדווחים מדווחת מדווח דיווחים מעדכנים לעדכן ליידע מודיעים להודיע',
+  'בקשה בקשת בקשות לבקש מבקשים',
+  'טופס טפסים',
+  'הגשה הגשת להגיש מגישים',
+  'צירוף לצרף מצרפים',
+  'שליחה לשלוח שולחים למסור מוסרים',
+  'פרטים פרטי לציין מציינים לפרט לכלול מידע לתעד תיעוד',
+  'מספר מספרי',
+  'הודעה הודעת הודעות',
+  'תיקון לתקן מתקנים',
+  'שעה שעת שעות',
+  'מורה מורים מורות',
+  'מנהל מנהלת',
+  'כתובת כתובות',
+  'טלפון טלפונים',
+  'טיפול טופל טופלה מטופל מטופלת',
+  'שיעור שיעורים',
+  'תמיכה תמיכת',
+  'מחיר עלות עולה',
+  'לעלות עולים',
+  'יום ימים ימי',
+  'דקה דקות',
+  'שבוע שבועות',
+  'קבלה קבלת לקבל מקבלים',
+  'עותק העתק',
+];
+const aliases = new Map();
+for (const list of groups) {
+  const words = list.split(' ');
+  for (const w of words) aliases.set(w, words[0]);
+}
+const stop = new Set(
+  'מה למי מי מהם מהן מהו מהי מאיזה מאיזו מתי ממתי איך כיצד למה כמה איזה אילו אלו איזו היכן איפה לאן האם מדוע על אל לידי אצל ידי עם בשביל תוך כל את של כי יש אם זאת זו זה הוא היא הם הן אני אנחנו לי שלי שלנו לנו אותו אותה כאן גם או רק עד אחרי לפני כאשר צריך צריכים צריכה נדרש נדרשים ניתן מותר אפשר דרך כדי לעשות עושים רוצה אשמח תודה שלום בבקשה לגבי לפי במקרה נוהל נהלים אומר נא חשוב קורה גיליתי גילינו זיהיתי ראיתי כבר עדיין the a what how do is in to of'.split(
+    ' ',
+  ),
+);
+const negative = new Set('לא אין אינו אינה אינם אינן בלי ללא אסור אסורה אסורים למעט'.split(' '));
+const weak = new Set(
+  'בית ספר עירייה עיריה תלמיד צוות עובד עובדים מורה פנייה דיווח פרטים הגשה בקשה טופס בדיקה אישור מצב הודעה מספר צירוף שליחה טיפול שעה'.split(
+    ' ',
+  ),
+);
+const known = (word) => aliases.has(word) || stop.has(word) || negative.has(word) || weak.has(word);
+function term(word) {
+  if (known(word)) return aliases.get(word) || word;
+  if (/^[א-ת]+$/u.test(word)) {
+    // Handle e.g. ובהסעות, לרישום, כשהמחשב, without stripping a known noun.
+    for (let i = 1; i <= Math.min(4, word.length - 2); i++) {
+      if (!/^ו?(?:כש|ש)?[בכלמ]?ה?$/u.test(word.slice(0, i))) break;
+      const bare = word.slice(i);
+      if (known(bare)) return aliases.get(bare) || bare;
+    }
+  }
+  return word;
+}
+function tokenize(text) {
+  const clean = text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u0591-\u05bd\u05bf\u05c1-\u05c7\u200e\u200f]/gu, '')
+    .replace(/(?<=[א-ת])['"׳״](?=[א-ת])/gu, '');
+  const tokens = clean.match(/\p{N}+(?:[./:]\p{N}+)*|\p{L}{2,}/gu) || [];
+  return [...new Set(tokens.map(term).filter((t) => !stop.has(t)))];
+}
+function variants(token) {
+  if (known(token) || !/^[א-ת]{4,}$/u.test(token)) return [];
+  const forms = [];
+  for (let i = 1; i <= Math.min(token.length - 3, 3); i++) {
+    if (!/^ו?ש?[בכלמ]?ה?$/u.test(token.slice(0, i))) break;
+    forms.push(token.slice(i));
+  }
+  return forms;
+}
+function index(tokens) {
+  const exact = new Set(tokens);
+  const folded = new Set(tokens.flatMap(variants));
+  return {
+    has(t) {
+      return exact.has(t);
+    },
+    match(t, forms) {
+      if (exact.has(t)) return 1;
+      if (folded.has(t) || forms.some((v) => exact.has(v))) return 0.87;
+      return forms.some((v) => folded.has(v)) ? 0.73 : 0;
+    },
+  };
+}
+function numberLabels(text) {
+  const labels = new Set();
+  for (const m of text.matchAll(
+    /(?:^|[^\p{L}])[ובלהמש]*(טופס|קו|חדר|סעיף|עמדה|כיתה)(?:\s+מס(?:פר|['׳]))?[\s־-]*(\d+(?:[./:]\d+)*)/gu,
+  )) {
+    labels.add(m[1] + '/' + m[2]);
+  }
+  return labels;
+}
+function hasNegativeAnchor(text, terms) {
+  return text.split(/(?<=[.!?…])\s+/u).some((sentence) => {
+    const words = tokenize(sentence);
+    if (!words.some((t) => negative.has(t))) return false;
+    const part = index(words);
+    return terms.some((x) => x.weight === 1 && !x.number && part.match(x.t, x.forms));
+  });
+}
+
+/** A relevance ranking, NOT an estimated probability or an answer. */
+function retrieve(question, docs, limit = 6) {
+  if (typeof question !== 'string' || !Array.isArray(docs) || !Number.isInteger(limit) || limit < 1)
+    return [];
+  const q = tokenize(question);
+  const neg = q.some((t) => negative.has(t));
+  const labels = [...numberLabels(question)];
+  const formNumber = labels.some((key) => key.startsWith('טופס/'));
+  const terms = q
+    .filter((t) => !negative.has(t))
+    .map((t) => ({
+      t,
+      forms: variants(t),
+      weight: weak.has(t) && !(formNumber && t === 'טופס') ? 0.29 : 1,
+      number: /^\p{N}/u.test(t),
+    }));
+  if (
+    !terms.length ||
+    !terms.some((term) => term.weight === 1 && !term.number) ||
+    terms.length > 60
+  )
+    return [];
+  const weight = terms.reduce((a, e) => a + e.weight, 0);
+  const needsDeadline = /(?:^|[^\p{L}])(?:תוך כמה|כמה זמן|מ?מתי|תאריך אחרון)(?:$|[^\p{L}])/u.test(
+    question,
+  );
+  const ranked = [];
+  for (const doc of docs) {
+    if (doc?.status !== 'approved' || typeof doc.title !== 'string' || !doc.id) continue;
+    const title = index(tokenize(doc.title.replace('(הדגמה בלבד)', '')));
+    for (const { number, text } of sectionsOf(doc.body)) {
+      const words = tokenize(text);
+      const hasNeg = words.some((t) => negative.has(t));
+      if (neg && (!hasNeg || !hasNegativeAnchor(text, terms))) continue;
+      if (labels.length) {
+        const inText = numberLabels(text);
+        if (labels.some((key) => !inText.has(key))) continue;
+      }
+      if (
+        needsDeadline &&
+        !words.some((t) => ['יום', 'דקה', 'שבוע', 'חודש'].includes(t)) &&
+        !/(?:לאחר |לפני |שעות|שעה |\d{1,2}[.:/]\d{1,2})/u.test(text)
+      )
+        continue;
+      const body = index(words);
+      if (
+        terms.some((x) => (x.number || ['מחיר', 'טלפון', 'כתובת'].includes(x.t)) && !body.has(x.t))
+      )
+        continue;
+      let support = 0,
+        coverage = 0,
+        anchors = 0;
+      for (const { t, forms, weight, number } of terms) {
+        const hit = body.match(t, forms);
+        const heading = title.match(t, forms);
+        if (hit && weight === 1 && !number) anchors++;
+        support += weight * hit;
+        coverage += weight * Math.max(hit, 0.54 * heading);
+      }
+      // Heading matches alone never qualify a paragraph. Two weak matches do not
+      // outweigh a missing subject, and negations and numbers cannot be invented.
+      if (!anchors || support / weight < 0.52 || coverage / weight < 0.7) continue;
+      const score = 0.78 * (support / weight) + 0.22 * (coverage / weight);
+      ranked.push({
+        docId: doc.id,
+        title: doc.title,
+        version: doc.version,
+        number,
+        text,
+        score: Math.round(score * 1000) / 1000,
+      });
+    }
+  }
+  ranked.sort((a, b) => b.score - a.score);
+  return ranked.filter((r) => r.score >= ranked[0].score * 0.78).slice(0, limit);
+}
+
+// Require a sentence boundary on both sides: "לשלוח סיסמה" could otherwise
+// appear to be supported by a strictly verbatim excerpt of "אין לשלוח סיסמה".
+function completeExcerpt(text, quote) {
+  if (quote.length < 10 || (quote.match(/[\p{L}\p{N}]+/gu) || []).length < 3) return false;
+  for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
+    const end = i + quote.length;
+    const starts = i === 0 || /[.!?…][״"'”’)]*\s+$/u.test(text.slice(0, i));
+    const ends =
+      end === text.length ||
+      /^[.!?…][״"'”’)]*(?:\s|$)/u.test(text.slice(end)) ||
+      (/[.!?…][״"'”’)]*$/u.test(quote) && /\s/u.test(text[end]));
+    if (starts && ends) return true;
+  }
+  return false;
+}
+function verifyEvidence(answer, sources) {
+  if (!Array.isArray(answer) || !Array.isArray(sources)) return [];
+  const seen = new Set(),
+    accepted = [];
+  for (const item of answer) {
+    if (
+      !Number.isInteger(item?.source) ||
+      item.source < 1 ||
+      item.source > sources.length ||
+      typeof item.quote !== 'string'
+    )
+      continue;
+    const source = sources[item.source - 1];
+    if (typeof source?.text !== 'string' || ('status' in source && source.status !== 'approved'))
+      continue;
+    const quote = item.quote.trim(),
+      key = item.source + '/' + quote;
+    if (seen.has(key) || !completeExcerpt(source.text, quote)) continue;
+    seen.add(key);
+    accepted.push({ source: item.source, quote });
+  }
+  return accepted;
+}
+
+return {SAMPLE_DOCS,sectionsOf,retrieve,verifyEvidence};})();
+
+const DEFAULT_MODEL = 'gemini-3-flash-preview';
+const samples = [
+  [
+    'המקרן בכיתה לא מציג תמונה',
+    'בבית הספר שקד, בחדר 204, המקרן לא מציג תמונה מאז הבוקר. ניסינו לחבר כבל אחר ללא הצלחה. השיעור הבא מתחיל בשעה 10:30.',
+  ],
+  [
+    'חוט חשמל חשוף בכניסה לגן',
+    'בגן רקפת יש חוט חשמל חשוף ליד שער הכניסה. הילדים מגיעים בעוד עשר דקות.',
+  ],
+  [
+    'ההסעה לא הגיעה לתחנה',
+    'ההסעה של קו 17 לבית הספר נרקיסים לא הגיעה היום לתחנה ברחוב הדקל 8. שעת האיסוף הייתה 07:15.',
+  ],
+  [
+    'חסרות שעות בתלוש השכר',
+    'בתלוש השכר של חודש נובמבר חסרות לי שש שעות נוספות. למי אפשר להעביר את דוח הנוכחות?',
+  ],
+  ['שתי תקלות בכיתה אחת', 'בבית הספר שקד המזגן בכיתה 12 מטפטף. גם המחשב של המורה לא נדלק.'],
+  [
+    'בקשת העברה לבית ספר אחר',
+    'הגשנו בקשת העברה לבית ספר אחר לפני שלושה שבועות. איך נוכל לבדוק את מצב הבקשה?',
+  ],
+];
+const questions = [
+  'אילו פרטים צריך לצרף לדיווח על תקלה בכיתת מחשבים?',
+  'איך מבקשים שינוי בתחנת האיסוף של ההסעה?',
+  'למי מדווחים על נזילת מים במסדרון?',
+  'איך בודקים את מצב בקשת הרישום לבית ספר?',
+];
+function check(ok, msg = 'פרטי הבקשה אינם תקינים', status = 400) {
+  if (!ok) throw Object.assign(new Error(msg), { status });
+}
+function field(v, max, min = 1) {
+  check(
+    typeof v === 'string' && v.trim().length >= min && v.trim().length <= max,
+    'יש לבדוק את אורך הטקסט ואת מילוי שדות החובה',
+  );
+  return v.trim();
+}
+const now = () => new Date().toISOString();
+const uid = () => ("sample-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+function localCase(text, routes) {
+  return { ...analyzeLocal(text, routes), engine: 'local', time: now() };
+}
+function initial(seed = true) {
+  const routes = structuredClone(DEFAULT_ROUTES);
+  return {
+    routes,
+    seq: 1000 + (seed ? samples.length : 0),
+    cases: seed
+      ? samples.map(([title, text], i) => ({
+          id: String(1000 + samples.length - i),
+          title,
+          text,
+          sample: true,
+          created: new Date(Date.now() - (3 + i * 17) * 60000).toISOString(),
+          status: 'open',
+          rev: 1,
+          analysis: localCase(text, routes),
+          history: [],
+        }))
+      : [],
+    docs: seed
+      ? SAMPLE_DOCS.map((doc) => ({
+          ...doc,
+          id: uid(),
+          status: 'approved',
+          sample: true,
+          created: now(),
+        }))
+      : [],
+    logs: [],
+    queries: [],
+    model: DEFAULT_MODEL,
+    cloud: false,
+  };
+}
+function record(s, role, action, ref = '') {
+  s.logs.unshift({ time: now(), role, action, ref });
+  s.logs.length = Math.min(s.logs.length, 500);
+}
+function published(s, role) {
+  const { routes, docs, cases, model, cloud, queries, logs } = s;
+  return {
+    role,
+    routes,
+    cases,
+    model,
+    cloud: !!(s.apiKey && cloud),
+    hasKey: !!s.apiKey,
+    hasStaff: !!s.staff,
+    docs: role === 'admin' ? docs : docs.filter((d) => d.status === 'approved'),
+    logs: role === 'admin' ? logs : [],
+    queries: role === 'admin' ? queries : [],
+  };
+}
+function lookup(rows, id) {
+  const x = rows.find((o) => o.id === id);
+  check(x, 'הרשומה אינה זמינה. יש לרענן את המסך.', 404);
+  return x;
+}
+function validateCloud(s, b, ai) {
+  check(ai && s.cloud && s.apiKey, 'החיבור לענן אינו פעיל. יש לבדוק את ההגדרות בניהול.', 403);
+  check(b.confirm === true, 'נדרש אישור לפני העברת תוכן לשירות החיצוני');
+}
+function cleanEvidence(raw, text, local, routes) {
+  const validRoute = (id) => routes.some((r) => r.id === id);
+  const included = (str, min, max) =>
+    typeof str === 'string' && str.trim().length >= min && str.length <= max && text.includes(str);
+  const quotes = Array.isArray(raw?.quotes)
+    ? [...new Set(raw.quotes.filter((q) => included(q, 5, 600)))].slice(0, 4)
+    : [];
+  check(
+    validRoute(raw?.routeId) && quotes.length,
+    'המודל לא החזיר יעד עם ציטוט שנמצא בפנייה. הניתוח הקודם נשמר.',
+    422,
+  );
+  const facts = (Array.isArray(raw.facts) ? raw.facts : [])
+    .filter(
+      (f) =>
+        included(f?.quote, 4, 600) &&
+        included(f.value, 1, 140) &&
+        f.quote.includes(f.value) &&
+        typeof f.label === 'string' &&
+        f.label.length > 0 &&
+        f.label.length <= 42,
+    )
+    .slice(0, 10);
+  const str = (x, n = 250) => (typeof x === 'string' ? x.trim().slice(0, n) : '');
+  const conflict = local.routeId !== 'general' && local.routeId !== raw.routeId;
+  const hold = local.urgent || (local.ambiguous && local.alternatives.length > 0);
+  const routeId = hold ? local.routeId : raw.routeId;
+  const alternatives = [
+    ...new Set([
+      local.routeId,
+      raw.routeId,
+      ...local.alternatives,
+      ...(Array.isArray(raw.alternatives) ? raw.alternatives : []),
+    ]),
+  ]
+    .filter((id) => validRoute(id) && id !== routeId && id !== 'general')
+    .slice(0, 4);
+  const missing = Array.isArray(raw.missing)
+    ? raw.missing
+        .map((m) => str(m, 70))
+        .filter(Boolean)
+        .slice(0, 5)
+    : [];
+  return {
+    engine: 'gemini',
+    time: now(),
+    routeId,
+    alternatives,
+    urgent: local.urgent || raw.urgent === true,
+    ambiguous: !!(conflict || local.ambiguous || raw.ambiguous === true),
+    reason: hold ? local.reason : str(raw.reason) || 'יש לבדוק את ההצעה מול הציטוטים בפנייה.',
+    quotes: [...new Set([...(hold ? local.quotes : []), ...quotes])],
+    facts: facts.length ? facts : local.facts,
+    missing: hold ? local.missing : missing,
+    followUp: hold ? local.followUp : str(raw.followUp, 400),
+    conflict,
+  };
+}
+
+async function perform(s, action, b, role, ai) {
+  const admin = role === 'admin',
+    log = (msg, ref) => record(s, role, msg, ref);
+  if (action === 'new') {
+    check(s.cases.length < 500, 'מגבלת הפיילוט היא 500 פניות. ניתן למחוק פניות אחרי גיבוי.');
+    const text = field(b.text, 6000, 6),
+      title =
+        field(b.title ?? '', 100, 0) ||
+        text
+          .split(/[.?!\n]/u)
+          .filter(Boolean)[0]
+          ?.trim()
+          .slice(0, 65) ||
+        'פנייה חדשה';
+    const dup = s.cases.find((x) => x.text.replace(/\s+/g, ' ') === text.replace(/\s+/g, ' '));
+    if (dup) return { id: dup.id, duplicate: true };
+    const analysis = localCase(text, s.routes);
+    if (b.engine === 'gemini') {
+      validateCloud(s, b, ai); // save the input even if the remote call cannot be verified
+      try {
+        Object.assign(
+          analysis,
+          cleanEvidence(await ai.route(text, s.routes), text, analysis, s.routes),
+        );
+      } catch (e) {
+        analysis.warning = e.status ? e.message : 'החיבור נכשל. מוצג ניתוח מקומי.';
+      }
+    }
+    const id = String(++s.seq);
+    s.cases.unshift({
+      id,
+      title,
+      text,
+      created: now(),
+      status: 'open',
+      rev: 1,
+      history: [],
+      analysis,
+    });
+    log('פתיחת פנייה · ' + analysis.engine, id);
+    return { id };
+  }
+  if (['reanalyze', 'decision', 'reopen', 'deleteCase', 'append'].includes(action)) {
+    const c = lookup(s.cases, b.id);
+    check(c.rev === b.rev, 'הפנייה השתנתה. יש לרענן את המסך ולבדוק שוב.', 409);
+    if (action === 'deleteCase') {
+      check(admin, 'למנהלים בלבד', 403);
+      s.cases = s.cases.filter((x) => x.id !== c.id);
+      log('מחיקת פנייה', c.id);
+      return {};
+    }
+    if (action === 'append') {
+      check(c.status !== 'approved', 'יש לפתוח מחדש פנייה שאושרה לפני הוספת פרטים');
+      const addition = field(b.text, 2000, 3);
+      check(
+        c.text.length + addition.length + 2 <= 6000,
+        'הפנייה המלאה ארוכה מדי. אפשר להוסיף עד ' + Math.max(0, 5998 - c.text.length) + ' תווים.',
+      );
+      c.original ??= c.text;
+      c.updates ??= [];
+      c.updates.push({ time: now(), text: addition, role });
+      c.text = c.original + '\n\n' + c.updates.map((item) => item.text).join('\n\n');
+      if (c.decision) c.history.push({ ...c.decision });
+      delete c.decision;
+      c.status = 'open';
+      c.analysis = localCase(c.text, s.routes);
+      log('הוספת מידע ובדיקה מחודשת', c.id);
+    } else if (action === 'reopen') {
+      check(c.status !== 'open');
+      c.status = 'open';
+      c.history.push({ ...c.decision });
+      delete c.decision;
+      log('פתיחה מחדש', c.id);
+    } else {
+      check(c.status === 'open', 'כדי לעדכן יש לפתוח את הפנייה מחדש');
+      if (action === 'reanalyze') {
+        const local = localCase(c.text, s.routes);
+        if (b.engine === 'gemini') {
+          validateCloud(s, b, ai);
+          c.analysis = cleanEvidence(await ai.route(c.text, s.routes), c.text, local, s.routes);
+        } else c.analysis = local;
+        log('ניתוח מחודש · ' + c.analysis.engine, c.id);
+      } else {
+        const route = lookup(s.routes, b.routeId);
+        check(b.reviewed === true, 'יש לאשר את בדיקת הפנייה');
+        check(['approved', 'waiting'].includes(b.status));
+        const note = field(
+          b.note || '',
+          700,
+          b.status === 'waiting' || b.routeId !== c.analysis.routeId || c.analysis.ambiguous
+            ? 3
+            : 0,
+        );
+        c.decision = {
+          status: b.status,
+          routeId: route.id,
+          routeName: route.name,
+          note,
+          time: now(),
+          role,
+          proposed: c.analysis.routeId,
+        };
+        c.status = b.status;
+        log(b.status === 'waiting' ? 'בקשת השלמה' : 'אישור ניתוב', c.id);
+      }
+    }
+    c.rev++;
+    return { id: c.id };
+  }
+  if (action === 'ask') {
+    const question = field(b.question, 600, 3),
+      start = Date.now(),
+      sources = retrieve(question, s.docs, 6);
+    let engine = 'local',
+      evidence = [],
+      warning = '';
+    if (b.engine === 'gemini' && sources.length) {
+      validateCloud(s, b, ai);
+      try {
+        const res = await ai.ask(question, sources);
+        check(Array.isArray(res?.evidence), 'מבנה תשובה לא תקין', 422);
+        engine = 'gemini';
+        evidence = verifyEvidence(res.evidence, sources).slice(0, 3);
+        if (res.evidence.length && !evidence.length)
+          warning = 'הציטוטים לא אומתו. מוצגים רק סעיפים אפשריים לעיון ידני.';
+      } catch (e) {
+        warning = e.status ? e.message : 'שירות הענן אינו זמין. מוצגות התאמות מקומיות.';
+      }
+    }
+    if (engine === 'local' && sources.length) evidence = [{ source: 1, quote: sources[0].text }];
+    const id = uid(),
+      ms = Date.now() - start;
+    s.queries.unshift({ id, time: now(), engine, found: evidence.length > 0, ms, role });
+    s.queries.length = Math.min(s.queries.length, 1000);
+    log('חיפוש בנוהל · ' + engine);
+    return { id, sources, evidence, engine, ms, warning, question };
+  }
+  if (action === 'feedback') {
+    const q = lookup(s.queries, b.id);
+    check(q.feedback === undefined, 'כבר נרשם משוב');
+    check(['yes', 'no', 'partial'].includes(b.feedback));
+    q.feedback = b.feedback;
+    if (b.seconds !== undefined) {
+      check(Number.isFinite(b.seconds) && b.seconds >= 0 && b.seconds <= 86400);
+      q.seconds = b.seconds;
+    }
+    if (b.baseline) {
+      check(Number.isFinite(b.baseline) && b.baseline > 0 && b.baseline <= 86400);
+      q.baseline = b.baseline;
+    }
+    return {};
+  }
+  check(admin, 'למנהלים בלבד', 403);
+  if (action === 'addDoc') {
+    check(s.docs.length < 80, 'מגבלת הפיילוט היא 80 מסמכים');
+    const title = field(b.title, 110, 2),
+      version = field(b.version, 40),
+      body = field(b.body, 60000, 10);
+    check(
+      !s.docs.some((d) => d.title === title && d.version === version),
+      'גרסה זו כבר קיימת. יש לבחור מספר גרסה חדש.',
+    );
+    check(sectionsOf(body).length > 0, 'יש להוסיף תוכן לנוהל');
+    const id = uid();
+    s.docs.unshift({ title, version, body, status: 'draft', id, created: now() });
+    log('הוספת טיוטה', id);
+    return { id };
+  }
+  if (action === 'docStatus') {
+    const d = lookup(s.docs, b.id);
+    check(['approved', 'archived', 'delete'].includes(b.status));
+    if (b.status === 'delete') {
+      check(d.status !== 'approved', 'יש להעביר נוהל מאושר לארכיון לפני מחיקה');
+      s.docs = s.docs.filter((x) => x.id !== d.id);
+      log('מחיקת מסמך', d.id);
+    } else {
+      if (b.status === 'approved') {
+        check(b.reviewed === true, 'נדרש אישור תוכן הנוהל');
+        for (const x of s.docs)
+          if (x.id !== d.id && x.title === d.title && x.status === 'approved')
+            x.status = 'archived';
+      }
+      d.status = b.status;
+      d.updated = now();
+      log(d.status === 'approved' ? 'אישור נוהל' : 'ארכוב נוהל', d.id);
+    }
+    return {};
+  }
+  if (action === 'route') {
+    const r = b.id ? lookup(s.routes, b.id) : { id: uid() };
+    const name = field(b.name, 60, 2),
+      description = field(b.description, 220, 3);
+    check(!s.routes.some((x) => x.name === name && x.id !== r.id), 'כבר קיים יעד בשם הזה');
+    const keywords = [
+      ...new Set(
+        field(b.keywords, 1800, r.id === 'general' ? 0 : 1)
+          .split(/[,\n]/)
+          .map((k) => k.trim())
+          .filter(Boolean),
+      ),
+    ];
+    check(r.id === 'general' || keywords.length, 'חסרות מילות זיהוי');
+    Object.assign(r, { name, description, keywords });
+    if (!b.id) {
+      check(s.routes.length < 35);
+      s.routes.push(r);
+    }
+    log('עדכון יעד ניתוב', r.id);
+    return {};
+  }
+  if (action === 'clearSamples') {
+    s.cases = s.cases.filter((x) => !x.sample);
+    s.docs = s.docs.filter((x) => !x.sample);
+    log('הסרת דוגמאות');
+    return {};
+  }
+  check(false, 'הפעולה אינה קיימת', 404);
+}
+
+const s=initial(true);
+const backend=async(act,b)=>{
+ const data=act==='state'?{}:await perform(s,act,b,'admin',null);
+ return {state:structuredClone(published(s,'admin')),data};
+};
+backend.sections=sectionsOf;
+return backend;
+})();
+const sectionsFor=demoBackend.sections;
+('use strict');
+const $ = (s) => document.querySelector(s);
+const root = $('#app'),
+  modal = $('#modal');
+const demo = typeof demoBackend !== 'undefined';
+let expireTimer;
+let state,
+  csrf = '',
+  page = 'inbox',
+  tab = 'all',
+  search = '',
+  selected = '',
+  result = null,
+  docFilter = 'all',
+  question = '',
+  attachedAt = 0,
+  toastTimer,
+  loading = false;
+const e = (s) =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+const paths = {
+  inbox: 'M3 14l3-10h12l3 10v6H3z M3 14h5l2 3h4l2-3h5',
+  book: 'M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14',
+  files: 'M5 3h10l5 5v13H5z M14 3v6h6 M9 13h7 M9 17h5',
+  chart: 'M4 3v17h17M8 15v-5m5 5V5m5 10V8',
+  settings:
+    'M4 7h8m4 0h4M4 17h3m4 0h9 M16 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  plus: 'M12 5v14M5 12h14',
+  arrow: 'M20 12H4l6-6M4 12l6 6',
+  back: 'M4 12h16l-6-6m6 6-6 6',
+  search: 'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  check: 'M4 12l5 5L20 6',
+  close: 'M6 6l12 12M6 18 18 6',
+  target: 'M22 12a10 10 0 1 1-10-10m6 10a6 6 0 1 1-6-6m0 6 9-9m-5 5V4l3-3v4h4l-3 3z',
+  it: 'M3 4h18v12H3zM12 16v4m-5 0h10',
+  safety: 'M12 3 2 21h20zM12 9v5m0 3v.3',
+  facilities: 'M3 21V8l9-5 9 5v13zM9 21v-7h6v7M8 10h1m6 0h1',
+  transport: 'M5 18V6Q5 3 12 3t7 3v12zM5 12h14M5 7h14M7 18v3m10-3v3M8 15h.3M16 15h.3',
+  payroll: 'M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8m-8 4h6',
+  registration: 'M3 20c0-7 14-7 14 0M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 10h5m-2.5-2.5v5',
+  general: 'M3 4h18v13H10l-6 4v-4H3zM7 9h10M7 13h6',
+  copy: 'M8 8h12v13H8zM4 16V3h12',
+  logout: 'M10 4H4v16h6m-1-8h12l-4-4m4 4-4 4',
+  ai: 'M12 3c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9zM4 2v5M1.5 4.5h5',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+  quote: 'M4 5h6v7l-4 6H4l3-6H4zM14 5h6v7l-4 6h-2l3-6h-3z',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.2',
+  timer: 'M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l3 2M9 2h6',
+  filter: 'M3 5h18l-7 8v6l-4 2v-8z',
+  refresh: 'M20 10a8 8 0 1 0-1 7M20 4v6h-6',
+  eye: 'M2 12Q12-3 22 12 12 27 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+};
+const icon = (name, size = 18) =>
+  `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${Object.hasOwn(paths, name) ? paths[name] : paths.general}"/></svg>`;
+const logo = `<div class="logo"><svg width="41" height="41" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#23c8a7"/><path d="M10 10v22l12-6 12 6V10l-12 6z" fill="white"/><path d="M22 16v10l12 6V10z" fill="#b8f4e2"/></svg><div>מקור<small>סביבת עבודה לחינוך</small></div></div>`;
+const pages = {
+  inbox: 'תיבת פניות',
+  book: 'שאלות על נהלים',
+  files: 'ספריית נהלים',
+  chart: 'מדידה ומשוב',
+  settings: 'ניהול המערכת',
+};
+const labels = {
+  open: 'לבדיקה',
+  waiting: 'בהמתנה למידע',
+  approved: 'אושר',
+  draft: 'טיוטה',
+  archived: 'בארכיון',
+  all: 'הכול',
+  urgent: 'דחוף',
+};
+const badge = (name, label) => `<span class="tag ${e(name)}">${e(label || labels[name])}</span>`;
+const btn = (a, label, ic = '', style = 'soft', data = '') =>
+  `<button class="btn ${style}" type="button" data-act="${a}" ${data}>${ic ? icon(ic) : ''}${e(label)}</button>`;
+const key = (id) => 'data-id="' + e(id) + '"';
+const nice = (t, date = false) =>
+  new Date(t).toLocaleString('he-IL', {
+    hour: '2-digit',
+    minute: '2-digit',
+    ...(date ? { day: '2-digit', month: '2-digit', year: '2-digit' } : {}),
+  });
+const rd = (id) => state.routes.find((r) => r.id === id)?.name || 'בירור ראשוני';
+const ri = (id) => `<span class="routeIcon ${e(id)}">${icon(id, 20)}</span>`;
+const active = () => state.cases.find((c) => c.id === selected);
+const docBy = (id) => state.docs.find((d) => d.id === id);
+const admin = () => state?.role === 'admin';
+const cloudNote = 'לשימוש בנתוני תרגול בלבד. אין להזין מידע אישי, חסוי או מזהה.';
+const engineName = (x) => (x === 'gemini' ? 'Gemini' : 'ניתוח מקומי');
+const opts = (selectedId) =>
+  state.routes
+    .map(
+      (r) =>
+        `<option value="${e(r.id)}" ${r.id === selectedId ? 'selected' : ''}>${e(r.name)}</option>`,
+    )
+    .join('');
+const checkRow = (name, label, checked = false, required = false) =>
+  `<label class="check"><input type="checkbox" name="${name}" ${checked ? 'checked' : ''} ${required ? 'required' : ''}>${e(label)}</label>`;
+const fieldHtml = (label, name, value = '', extra = '') =>
+  `<label>${e(label)}<input name="${name}" value="${e(value)}" ${extra}></label>`;
+const submit = (label) =>
+  `<button type="submit" class="btn primary">${e(label)}${icon('arrow')}</button>`;
+const notice = (msg, style = '') =>
+  `<div class="notice ${style}">${icon(style === 'warn' ? 'safety' : 'help')}<span>${e(msg)}</span></div>`;
+const empty = (msg) => `<div class="empty">${icon('search', 26)}<strong>${e(msg)}</strong></div>`;
+function toast(message, bad = false) {
+  const t = $('#toast');
+  t.textContent = message;
+  t.className = bad ? 'show bad' : 'show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.className = ''), 4400);
+}
+function dialog(title, body, wide = false) {
+  modal.className = wide ? 'wide' : '';
+  modal.innerHTML = `<header><h2 id="modalTitle">${e(title)}</h2>${btn('close', '', 'close', 'ghost', 'aria-label="סגירה"')}</header><section>${body}<div id="dialogError" role="alert"></div></section>`;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+function failure(err) {
+  const message = err?.message || 'הפעולה לא הושלמה';
+  if (modal.open && $('#dialogError')) $('#dialogError').textContent = message;
+  else toast(message, true);
+}
+function askConsent(kind) {
+  if (
+    !window.confirm(
+      'האם להעביר ל־Gemini את ' +
+        kind +
+        '?\nהסתרת פרטים אוטומטית היא חלקית. יש לוודא שאין מידע אישי, סודי או מזהה.',
+    )
+  )
+    return false;
+  return true;
+}
+async function api(action = 'state', body = {}) {
+  if (loading) throw new Error('יש להמתין לסיום הפעולה הקודמת');
+  loading = true;
+  const timer = setTimeout(() => {
+    $('#busy').hidden = false;
+    modal.classList.add('working');
+  }, 250);
+  try {
+    let r;
+    if (demo) r = await demoBackend(action, body);
+    else {
+      const response = await fetch(
+        '/api/' + action,
+        action === 'state'
+          ? {}
+          : {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-Makor-Token': csrf },
+              body: JSON.stringify(body),
+            },
+      );
+      r = await response.json();
+      if (response.status === 401 && state && action !== 'password' && action !== 'staff') {
+        modal.close();
+        login(false);
+      }
+      if (!response.ok) throw new Error(r.error || 'לא ניתן להשלים את הפעולה');
+    }
+    if (r.login || r.setup) {
+      login(r.setup);
+      return;
+    }
+    state = r.state;
+    csrf = r.csrf || '';
+    if (!demo) {
+      clearTimeout(expireTimer);
+      expireTimer = setTimeout(
+        () => {
+          if (state) {
+            modal.close();
+            login(false);
+            toast('יש להיכנס מחדש לאחר 30 דקות.');
+          }
+        },
+        30 * 60 * 1000,
+      );
+    }
+    return r.data;
+  } finally {
+    clearTimeout(timer);
+    modal.classList.remove('working');
+    loading = false;
+    $('#busy').hidden = true;
+  }
+}
+function login(setup) {
+  clearTimeout(expireTimer);
+  state = null;
+  result = null;
+  csrf = '';
+  selected = '';
+  search = '';
+  tab = 'all';
+  page = 'inbox';
+  question = '';
+  root.innerHTML = `<div class="entry"><main class="entryPanel"><div class="intro">${logo}
+ <div><h1>מהפנייה<br>אל המקור.</h1><p>מזהים את הפרטים החשובים, בודקים אותם מול הטקסט המקורי ובוחרים יחד את הכתובת לטיפול.</p></div>
+ <div class="demoCard">${icon('quote', 25)}<p>״בחדר 204 המקרן לא מציג תמונה.״</p><div>${icon('it')}תמיכה במחשוב ${icon('arrow')} בדיקת עובד</div></div>
+ </div><form id="access"><span class="heroIcon">${icon('lock', 24)}</span><h2>${setup ? 'הגדרת סביבת העבודה' : 'כניסה למערכת'}</h2>
+ <p>${setup ? 'בחרו סיסמת מנהל. לאחר הכניסה אפשר להגדיר מפתח Gemini וחשבון לצוות.' : 'הזינו את פרטי הגישה לעמדה המקומית.'}</p>
+ ${setup ? '' : '<label>סוג חשבון<select name="role"><option value="admin">מנהל מערכת</option><option value="staff">עובד צוות</option></select></label>'}
+ ${fieldHtml(setup ? 'סיסמת מנהל · 12 תווים לפחות' : 'סיסמה', 'password', '', 'required type="password" autocomplete="' + (setup ? 'new' : 'current') + '-password" minlength="12" maxlength="200"')}
+ ${setup ? fieldHtml('אימות סיסמה', 'repeat', '', 'type="password" autocomplete="new-password" required') + checkRow('samples', 'טעינת שש פניות וארבעה נהלים להדגמה', true) : ''}
+ ${submit(setup ? 'יצירת סביבת עבודה' : 'כניסה')}<div id="accessError" role="alert"></div>
+ <small>הנתונים נשמרים במחשב הזה. ${e(cloudNote)}</small></form></main></div>`;
+  $('#access').dataset.action = setup ? 'setup' : 'login';
+}
+function render() {
+  if (!state) return;
+  if (!admin() && ['chart', 'settings'].includes(page)) page = 'inbox';
+  const count = state.cases.filter((x) => x.status === 'open').length;
+  root.innerHTML = `<div class="shell"><aside>${logo}<nav aria-label="ניווט ראשי">
+ ${Object.entries(pages)
+   .filter(([id]) => admin() || !['settings', 'chart'].includes(id))
+   .map(
+     ([id, n], i) =>
+       `${i === 0 ? '<small>סביבת עבודה</small>' : i === 3 ? '<small>ניהול ובקרה</small>' : ''}<button type="button" class="nav ${page === id ? 'chosen' : ''}" data-act="page" ${key(id)} ${page === id ? 'aria-current="page"' : ''}>${icon(id, 20)}<span>${n}</span>${id === 'inbox' ? '<b>' + count + '</b>' : ''}</button>`,
+   )
+   .join('')}</nav>
+ <footer>${btn('help', 'מדריך קצר', 'help', 'sidebarHelp')}<div class="profile"><div class="avatar">${demo ? 'ד' : admin() ? 'מ' : 'צ'}</div><div>${demo ? 'עמדת הדגמה' : admin() ? 'מנהל מערכת' : 'עובד צוות'}<small>${demo ? 'ללא שמירה' : 'עמדה מקומית'}</small></div>${btn(demo ? 'reset' : 'logout', '', demo ? 'refresh' : 'logout', 'ghost', 'aria-label="' + (demo ? 'איפוס הדגמה' : 'יציאה') + '" title="' + (demo ? 'איפוס הדגמה' : 'יציאה') + '"')}</div></footer></aside>
+ <div class="workspace">
+ <div class="top"><div class="crumb">${icon('facilities', 17)}<span>סביבת החינוך</span><i>‹</i><b>${pages[page]}</b></div>
+ <div class="row tight"><span class="status"><i></i>${state.cloud ? 'Gemini זמין לפי בחירה' : 'מצב מקומי'}</span>${demo ? '<span class="demoFlag">הדגמה · ללא שמירה</span>' : btn('refresh', '', 'refresh', 'ghost', 'aria-label="רענון" title="רענון"')}${btn('help', '', 'help', 'ghost', 'aria-label="עזרה"')}</div></div>
+ <main class="content" id="main"></main></div></div>`;
+  renderMain();
+}
+function heading(title, sub, action = '') {
+  return `<div class="pageTitle"><div><h1>${e(title)}</h1><p>${e(sub)}</p></div>${action}</div>`;
+}
+function renderMain() {
+  $('#main').innerHTML = {
+    inbox: inboxView,
+    book: bookView,
+    files: filesView,
+    settings: settingsView,
+    chart: chartView,
+  }[page]();
+}
+function rows() {
+  return state.cases.filter(
+    (c) =>
+      (tab === 'all' ||
+        (tab === 'urgent' ? c.analysis.urgent && c.status === 'open' : c.status === tab)) &&
+      [c.id, c.title, c.text, rd(c.analysis.routeId), c.decision?.routeName]
+        .join(' ')
+        .toLowerCase()
+        .includes(search.toLowerCase().trim()),
+  );
+}
+function inboxView() {
+  return (
+    heading(
+      'תיבת פניות',
+      state.cases.filter((x) => x.status === 'open').length +
+        ' פניות לבדיקה מתוך ' +
+        state.cases.length +
+        ' פניות בתיבה',
+      btn('new', 'פנייה חדשה', 'plus', 'primary'),
+    ) +
+    `<div class="desk"><section class="card queue" aria-label="רשימת פניות">
+ <div class="tools"><label class="search">${icon('search')}<input id="search" type="search" placeholder="חיפוש לפי תוכן או מספר" aria-label="חיפוש פניות" value="${e(search)}"></label>
+ <div class="tabs">${['all', 'open', 'waiting', 'approved', 'urgent'].map((t) => btn('tab', t === 'waiting' ? 'המתנה' : t === 'approved' ? 'אושרו' : labels[t], '', tab === t ? 'on' : '', key(t))).join('')}</div></div>
+ <div id="rows">${rowList()}</div></section><section id="detail">${caseView()}</section></div>`
+  );
+}
+function rowList() {
+  const list = rows();
+  if (!list.some((c) => c.id === selected)) selected = list[0]?.id || '';
+  return (
+    list
+      .map(
+        (
+          c,
+        ) => `<button type="button" class="caseRow ${c.id === selected ? 'current' : ''}" data-act="select" ${key(c.id)} aria-pressed="${c.id === selected}">
+ <span class="row spread"><span class="caseNo"><bdi>#${c.id}</bdi> ${c.sample ? '· דוגמה' : ''}</span><time>${nice(c.created)}</time></span>
+ <strong>${e(c.title)}</strong><span class="preview">${e(c.text)}</span>
+ <span class="row spread"><span class="row type">${icon(c.decision?.routeId || c.analysis.routeId, 15)}${e(c.decision?.routeName || rd(c.analysis.routeId))}</span>
+ ${c.analysis.urgent && c.status === 'open' ? badge('urgent', 'דחוף') : badge(c.status)}</span></button>`,
+      )
+      .join('') || empty('אין פניות מתאימות')
+  );
+}
+function marked(text, values) {
+  const ranges = [];
+  for (const value of values.filter(Boolean).sort((a, b) => b.length - a.length)) {
+    const i = text.indexOf(value),
+      j = i + value.length;
+    if (i >= 0 && !ranges.some(([a, b]) => i < b && j > a)) ranges.push([i, j]);
+  }
+  let start = 0,
+    out = '';
+  for (const [i, j] of ranges.sort((a, b) => a[0] - b[0])) {
+    out += e(text.slice(start, i)) + '<mark>' + e(text.slice(i, j)) + '</mark>';
+    start = j;
+  }
+  return out + e(text.slice(start));
+}
+function caseView() {
+  const c = active();
+  if (!c) return '<div class="card">' + empty('בחרו פנייה או הוסיפו פנייה חדשה') + '</div>';
+  const a = c.analysis,
+    d = c.decision;
+  return `<article class="card detail">
+ <div class="row spread"><div class="row tight"><span class="caseNo"><bdi>#${c.id}</bdi></span>${badge(c.status)}${c.sample ? badge('sample', 'פניית הדגמה') : ''}</div>
+ <div class="row tight">${btn('copy', '', 'copy', 'ghost', 'aria-label="העתקת הפנייה" title="העתקת הפנייה"')}${btn('more', 'פעולות', 'settings', 'outline small')}</div></div>
+ <h2 class="caseTitle">${e(c.title)}</h2>
+ ${a.urgent ? notice('נדרשת בדיקה מיידית של גורם מוסמך לפי הנוהל המקומי. המערכת אינה מוקד חירום.', 'warn') : ''}
+ <div class="original"><span class="row">${icon('quote', 16)}${c.updates?.length ? 'הפנייה והשלמות שהתקבלו' : 'הפנייה המקורית'}</span><p id="originalText">${marked(
+   c.text,
+   a.facts.map((f) => f.value),
+ )}</p></div>
+ <section class="rec"><div class="row spread"><div class="row"><span class="teal">${icon('target', 21)}</span><h3>המלצת ניתוב</h3></div><span class="engine">${icon(a.engine === 'gemini' ? 'ai' : 'lock', 14)}${engineName(a.engine)}</span></div>
+ <div class="row start">${ri(a.routeId)}<div><h3 class="target">${e(rd(a.routeId))}</h3><p>${e(a.reason)}</p>
+ ${a.alternatives.length ? '<small>יעדים נוספים לבדיקה · ' + a.alternatives.map((id) => e(rd(id))).join(' / ') + '</small>' : ''}</div></div>
+ ${a.conflict ? notice('קיימת אי־הסכמה בין המודל לניתוח המקומי. יש לבדוק את החלופות.', 'warn') : ''}
+ ${a.quotes.map((q, i) => `<button class="quote" data-act="quote" ${key(i)} type="button">${icon('quote', 16)}<span>${e(q)}</span>${icon('eye', 16)}</button>`).join('')}</section>
+ ${state.cloud && !d && a.engine !== 'gemini' ? btn('reanalyze', 'ניתוח נוסף עם Gemini', 'ai', 'outline full', key('gemini')) : ''}
+ ${a.warning ? notice(a.warning + ' מוצג ניתוח מקומי.', 'warn') : ''}
+ <div class="row spread factsTop"><h3>פרטים מתוך הפנייה</h3><small>לחיצה על פרט תציג את המקור</small></div>
+ <div class="facts">${a.facts.map((f, i) => `<button class="fact" type="button" data-act="fact" ${key(i)}><small>${e(f.label)}</small><bdi>${e(f.value)}</bdi>${icon('quote', 14)}</button>`).join('') || '<small>לא זוהו פרטים ודאיים. יש לבדוק את הנוסח המקורי.</small>'}</div>
+ <div id="citation" aria-live="polite"></div>
+ ${a.missing.length || a.followUp ? notice((a.missing.length ? 'להשלמה · ' + a.missing.join(', ') + '. ' : '') + a.followUp) : ''}
+ ${d ? `<div class="decision"><b>${d.status === 'approved' ? 'יעד שאושר' : 'ממתינים להשלמה'} · ${e(d.routeName)}</b> <small>${nice(d.time, true)}</small><p>${e(d.note)}</p></div>` : ''}
+ ${c.updates?.length ? `<details><summary>מידע שנוסף לפנייה (${c.updates.length})</summary>${c.updates.map((u) => `<div class="paragraph"><small>${nice(u.time, true)}</small><p>${e(u.text)}</p></div>`).join('')}</details>` : ''}
+ ${c.history.length ? `<details><summary>החלטות קודמות (${c.history.length})</summary>${c.history.map((x) => `<p>${e(x.routeName)} · ${e(labels[x.status])} · ${nice(x.time, true)}<br>${e(x.note)}</p>`).join('')}</details>` : ''}
+ <div class="caseActions"><div class="row">${d ? (c.status === 'waiting' ? btn('append', 'הוספת מידע', 'plus', 'primary') : btn('exportCase', 'העתקת סיכום', 'copy', 'primary')) + btn('reopen', 'פתיחה מחדש', 'refresh', 'outline') : btn('decide', 'בדיקה ואישור', 'check', 'primary') + btn('wait', 'בקשת השלמה', '', 'outline')}</div>
+ ${btn('related', 'חיפוש נוהל', 'book', 'ghost')}</div>
+ </article>`;
+}
+
+function cloudChoice() {
+  return state.cloud ? checkRow('cloud', 'שימוש ב־Gemini לבקשה זו') : '';
+}
+function bookView() {
+  return (
+    heading(
+      'שאלות על נהלים',
+      'חיפוש רק בגרסאות שאושרו בספרייה',
+      btn('page', 'לספריית הנהלים', 'files', 'outline', key('files')),
+    ) +
+    `<div class="bookGrid"><div><form class="card padded question" id="ask"><div class="row"><span class="heroIcon">${icon('book', 23)}</span><h2>מה תרצו לברר?</h2></div>
+ <textarea name="question" aria-label="שאלה על נוהל" placeholder="למשל, איך מגישים בקשה לשינוי תחנת איסוף?" required minlength="3" maxlength="600">${e(question)}</textarea>
+ <div class="row spread"><div>${cloudChoice() || '<small>החיפוש מתבצע במחשב הזה</small>'}</div>${submit('חיפוש תשובה')}</div></form>
+ <div id="results" aria-live="polite">${result ? resultView() : ''}</div></div>
+ <section class="card padded tips"><h3>שאלות לדוגמה</h3>${['אילו פרטים צריך לצרף לדיווח על תקלה בכיתת מחשבים?', 'איך מבקשים שינוי בתחנת האיסוף של ההסעה?', 'למי מדווחים על נזילת מים במסדרון?', 'איך בודקים את מצב בקשת הרישום לבית ספר?'].map((q) => btn('example', q, 'arrow', 'tip')).join('')}
+ <small>${state.docs.filter((d) => d.status === 'approved').length} נהלים זמינים לחיפוש. נהלים המסומנים כהדגמה הם בדויים.</small></section></div>`
+  );
+}
+function resultView() {
+  const r = result;
+  const evidence = r.evidence
+    .map((v) => {
+      const s = r.sources[v.source - 1];
+      return `<div class="evidence"><p>${e(v.quote)}</p>${btn('doc', s.title + ' · סעיף ' + s.number + ' · גרסה ' + s.version, 'files', 'link', key(s.docId) + ' data-section="' + s.number + '"')}</div>`;
+    })
+    .join('');
+  return `<section class="card padded answer"><div class="row spread"><h2>${evidence ? (r.engine === 'local' ? 'הסעיף המתאים ביותר' : 'תשובה מתוך המקור') : 'לא נמצאה תשובה מבוססת'}</h2><small>${engineName(r.engine)} · ${r.ms} מ״ש</small></div>
+ ${r.warning ? notice(r.warning, 'warn') : ''}${evidence || '<p>נסו שאלה ממוקדת יותר או העבירו את הנושא לבירור עם הגורם האחראי.</p>'}
+ ${r.sources.length ? `<details><summary>כל הסעיפים שעלו בחיפוש (${r.sources.length})</summary>${r.sources.map((s) => `<p>${e(s.text)}</p>${btn('doc', s.title + ' · סעיף ' + s.number, 'book', 'link', key(s.docId) + ' data-section="' + s.number + '"')}`).join('')}</details>` : ''}
+ <hr>${r.rated ? '<b class="teal">תודה, המשוב נשמר.</b>' : `<h3>האם מצאתם תשובה מספקת?</h3><div class="row wrap">${btn('rate', 'כן', 'check', 'outline', key('yes'))}${btn('rate', 'חלקית', '', 'outline', key('partial'))}${btn('rate', 'לא', '', 'outline', key('no'))}</div>`}</section>`;
+}
+function filesView() {
+  return (
+    heading(
+      'ספריית נהלים',
+      'כל גרסה חדשה ממתינה לאישור לפני שתופיע בתוצאות',
+      admin() ? btn('addDoc', 'הוספת נוהל', 'plus', 'primary') : '',
+    ) +
+    `<section class="card padded"><div class="row spread wrap"><h2>מסמכים בספרייה</h2><div class="tabs">${(admin() ? ['all', 'approved', 'draft', 'archived'] : ['approved']).map((t) => btn('docFilter', t === 'approved' ? 'מאושרים' : labels[t], '', docFilter === t ? 'on' : '', key(t))).join('')}</div></div>
+ ${
+   state.docs
+     .filter((d) => docFilter === 'all' || docFilter === d.status)
+     .map(
+       (d) =>
+         `<button class="docRow" type="button" data-act="doc" ${key(d.id)}><span class="heroIcon">${icon('files', 22)}</span><span><b>${e(d.title)}</b><small>גרסה ${e(d.version)} · ${nice(d.updated || d.created, true)}</small></span>${badge(d.status, d.status === 'approved' ? 'מאושר' : '')}${icon('arrow')}</button>`,
+     )
+     .join('') || empty('אין מסמכים בתצוגה זו')
+ }</section>`
+  );
+}
+function documentDialog(d, number) {
+  if (!d || (number && d.status !== 'approved')) {
+    result = null;
+    renderMain();
+    return toast('הגרסה אינה זמינה. יש לחפש שוב.', true);
+  }
+  const list = sectionsFor(d.body);
+  dialog(
+    d.title,
+    `<div class="row spread"><b>גרסה ${e(d.version)}</b>${badge(d.status, d.status === 'approved' ? 'מאושר' : '')}</div>
+ ${d.sample ? notice('מסמך תרגול בדוי. אין לפעול לפיו במסגרת העבודה.', 'warn') : ''}
+ ${list.map((s) => `<div class="paragraph ${s.number === number ? 'hit' : ''}"><small>סעיף ${s.number}</small><p>${e(s.text)}</p></div>`).join('')}
+ ${
+   admin()
+     ? `<div class="row wrap">${d.status === 'approved' ? btn('archiveDoc', 'העברה לארכיון', '', 'outline', key(d.id)) : btn('approveDoc', 'אישור גרסה', 'check', 'primary', key(d.id)) + btn('deleteDoc', 'מחיקה', '', 'danger', key(d.id))}
+ ${btn('addDoc', 'גרסה חדשה', 'plus', 'soft', key(d.id))}</div>`
+     : ''
+ }`,
+    true,
+  );
+  $('.hit')?.scrollIntoView({ block: 'center' });
+}
+function addDocDialog(d) {
+  dialog(
+    d ? 'הוספת גרסה חדשה' : 'הוספת נוהל',
+    `<form id="addDoc">
+ ${fieldHtml('שם הנוהל', 'title', d?.title, 'required minlength="2" maxlength="110"')}
+ ${fieldHtml('מספר גרסה או תאריך', 'version', d ? '' : '1.0', 'required maxlength="40"')}
+ <label>טעינת קובץ טקסט מקומי · רשות<input type="file" accept=".txt,.md" id="textFile"></label>
+ <label>תוכן הנוהל<textarea name="body" required minlength="10" maxlength="60000" rows="8" placeholder="הדביקו נוסח נקי. הפרידו בין סעיפים באמצעות שורה ריקה.">${e(d?.body)}</textarea></label>
+ <small>יש לבדוק את חלוקת הסעיפים לפני האישור. אישור גרסה בשם זהה יעביר את הגרסה הקודמת לארכיון.</small>
+ ${submit('שמירת טיוטה')}</form>`,
+    true,
+  );
+  $('#textFile').onchange = async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    if (file.size > 240000 || !/\.(md|txt)$/i.test(file.name))
+      return failure(Error('נדרש קובץ טקסט קטן מ־240 ק״ב'));
+    const text = await file.text();
+    if (text.length > 60000 || text.includes('\u0000'))
+      return failure(Error('נדרש קובץ טקסט תקין עד 60,000 תווים.'));
+    $('#addDoc textarea').value = text;
+    if (!$('#addDoc [name=title]').value)
+      $('#addDoc [name=title]').value = file.name.replace(/\.[^.]+$/, '');
+  };
+}
+function chartView() {
+  const done = state.cases.filter((x) => x.status === 'approved'),
+    same = done.filter((c) => c.decision.routeId === c.analysis.routeId),
+    q = state.queries,
+    ratings = q.filter((r) => r.feedback),
+    pairs = ratings.filter((r) => r.baseline && r.seconds !== undefined);
+  const ratio = (a, b) => (b ? a + ' מתוך ' + b : '—'),
+    avg = (k) =>
+      pairs.length ? (pairs.reduce((v, x) => v + x[k], 0) / pairs.length).toFixed(1) + ' שנ׳' : '—';
+  const stat = (title, v, sub) =>
+    `<div class="card stat"><small>${title}</small><strong>${v}</strong><span>${sub}</span></div>`;
+  return (
+    heading(
+      'מדידה ומשוב',
+      'מדדים שנצברו בעמדה הזאת בלבד',
+      btn('csv', 'ייצוא מדדים', 'download', 'outline'),
+    ) +
+    `<div class="stats">${stat('אישור ללא שינוי יעד', ratio(same.length, done.length), 'מתוך החלטות ניתוב סופיות') + stat('תשובה מספקת', ratio(ratings.filter((x) => x.feedback === 'yes').length, ratings.length), 'לפי משוב העובדים') + stat('חיפושים עם מקור', ratio(q.filter((x) => x.found).length, q.length), 'נמצא לפחות ציטוט אחד')}</div>
+ <section class="card padded"><div class="row">${icon('timer', 22)}<h2>זמן חיפוש ממוצע</h2></div>
+ <p>לפי ${pairs.length} משובים עם מדידה ידנית מקבילה. משך החיפוש במערכת נמדד מהגשת השאלה עד בחירת המשוב.</p>
+ <div class="row wrap"><b>בחיפוש ידני · ${avg('baseline')}</b><b>עם מקור · ${avg('seconds')}</b></div>
+ ${notice('הסכמה עם ההמלצה אינה מדד עצמאי לדיוק. המדדים כוללים תרגול ואינם תוצאות של ניסוי עירוני.')}</section>
+ <section class="card padded"><h2>יומן פעולות</h2>${
+   state.logs
+     .slice(0, 80)
+     .map(
+       (x) =>
+         `<div class="log"><time>${nice(x.time, true)}</time><span>${x.role === 'admin' ? 'מנהל' : 'צוות'}</span><b>${e(x.action)}</b><bdi>${x.ref.length < 8 && x.ref ? '#' + e(x.ref) : ''}</bdi></div>`,
+     )
+     .join('') || '<p>טרם נרשמו פעולות.</p>'
+ }</section>`
+  );
+}
+function settingsView() {
+  if (demo)
+    return (
+      heading('ניהול המערכת', 'הדגמה מקומית') +
+      `<div class="card padded"><span class="heroIcon">${icon('lock', 24)}</span><h2>ניהול מוגן בסיסמה</h2><p>כדי לשמור מפתח, לאפשר גישה לצוות ולהפעיל את Gemini, יש לפתוח את הגרסה המלאה בחבילת ההתקנה. קובץ ההדגמה אינו שומר מידע או מתחבר לענן.</p></div>`
+    );
+  return (
+    heading('ניהול המערכת', 'הגדרת החיבור, חשבונות הצוות ויעדי הניתוב') +
+    `<div class="settingsGrid"><form id="key" class="card padded"><div class="row spread"><div class="row"><span class="heroIcon">${icon('ai', 22)}</span><h2>חיבור ל־Gemini</h2></div>${badge(state.cloud ? 'approved' : 'sample', state.cloud ? 'זמין' : state.hasKey ? 'כבוי' : 'טרם הוגדר')}</div>
+ <p>המפתח נשמר מוצפן בשרת המקומי. המערכת לא תציג אותו שוב. בדיקת החיבור שולחת בקשת ניסיון קצרה בלבד ועשויה לצרוך מכסה.</p>
+ ${fieldHtml('מפתח API', 'key', '', 'type="password" dir="auto" autocomplete="off" placeholder="' + (state.hasKey ? 'מפתח שמור · להשאיר ריק לשימור' : 'הדביקו כאן מפתח') + '"')}
+ <label>מזהה מודל<input name="model" dir="ltr" list="models" value="${e(state.model)}" required><datalist id="models"><option value="gemini-3-flash-preview"><option value="gemini-3.5-flash-lite"><option value="gemini-3.6-flash"></datalist></label>
+ ${checkRow('cloud', 'לאפשר לצוות לבחור בניתוח בענן', state.cloud)}
+ ${notice('כל שימוש בענן דורש אישור נפרד. אין להזין פרטים מזהים, גם כאשר מופעל סינון אוטומטי.', 'warn')}
+ <div class="row wrap">${submit('שמירת הגדרות')}${btn('test', 'בדיקת חיבור', 'refresh', 'outline')}${btn('diagnose', 'בדיקת תרחישים', 'ai', 'soft')}${state.hasKey ? btn('removeKey', 'הסרת מפתח', '', 'danger') : ''}</div><strong id="testMessage" role="status"></strong></form>
+ <div><section class="card padded"><div class="row"><span class="heroIcon">${icon('lock', 20)}</span><h2>בקרת גישה</h2></div>
+ <p>לצוות יש גישה לכל הפניות ולנהלים המאושרים. מסכי ניהול ומדידה פתוחים למנהל בלבד.</p>
+ ${btn('password', 'החלפת סיסמת מנהל', 'lock', 'outline full')}
+ ${btn('staff', state.hasStaff ? 'ניהול חשבון הצוות' : 'הגדרת חשבון לצוות', 'registration', 'outline full')}</section>
+ <section class="card padded"><h3>נתוני הדגמה</h3><p>הסרת רשומות הדוגמה משאירה את הפניות והנהלים שהוספתם ואת יומן הפעולות.</p>${btn('clearSamples', 'הסרת דוגמאות', '', 'danger')}</section></div></div>
+ <section class="card padded"><div class="row spread"><h2>יעדי ניתוב</h2>${btn('route', 'יעד חדש', 'plus', 'outline')}</div><p>אלו שמות תפקודיים לדוגמה. שינוי יעד יחול על הניתוחים הבאים.</p>
+ ${state.routes.map((r) => `<button type="button" class="docRow" data-act="route" ${key(r.id)}>${ri(r.id)}<span><b>${e(r.name)}</b><small>${e(r.description)}</small></span>${icon('arrow')}</button>`).join('')}</section>`
+  );
+}
+
+function newCase() {
+  dialog(
+    'פנייה חדשה',
+    `<form id="new">
+ ${fieldHtml('נושא · רשות', 'title', '', 'maxlength="100" placeholder="אם יישאר ריק, יילקח מתחילת הפנייה"')}
+ <label>תוכן הפנייה<textarea name="text" required minlength="6" maxlength="6000" rows="7" placeholder="הדביקו כאן את הטקסט המקורי של הפנייה"></textarea></label>
+ ${notice(cloudNote)}${cloudChoice()}${submit('ניתוח הפנייה')}</form>`,
+  );
+}
+function openDecision(waiting) {
+  const a = active().analysis,
+    required = waiting || a.ambiguous;
+  if (
+    waiting &&
+    a.urgent &&
+    !confirm('הפנייה סומנה כדחופה. המתנה למידע אינה תחליף לטיפול מיידי. להמשיך בתיעוד?')
+  )
+    return;
+  dialog(
+    waiting ? 'בקשת השלמת מידע' : 'בדיקה ואישור ניתוב',
+    `<form id="decision" data-status="${waiting ? 'waiting' : 'approved'}">
+ <div class="paragraph"><small>המקור לבדיקה</small><p>${e(active().text)}</p></div>
+ <label>יעד לטיפול<select name="routeId">${opts(a.routeId)}</select></label>
+ <label>${waiting ? 'שאלת הבהרה' : 'הערה או נימוק לשינוי היעד'}<textarea name="note" maxlength="700" rows="3" ${required ? 'required minlength="3"' : ''} placeholder="${required ? 'נדרש פירוט קצר' : 'חובה במקרה של שינוי היעד'}">${waiting && !a.urgent ? e(a.followUp) : ''}</textarea></label>
+ ${checkRow('reviewed', 'בדקתי את הפנייה ואת היעד שבחרתי', false, true)}
+ <small>ההחלטה נשמרת בעמדה בלבד. לא יישלחו הודעות לגורמים חיצוניים.</small>
+ ${submit(waiting ? 'שמירת בקשת השלמה' : 'אישור ושמירת החלטה')}</form>`,
+  );
+}
+function credentials(type) {
+  const team = type === 'staff';
+  dialog(
+    team ? 'חשבון הצוות' : 'שינוי סיסמת מנהל',
+    `<form id="${type}">
+ ${fieldHtml('סיסמת מנהל נוכחית', 'current', '', 'type="password" required autocomplete="current-password"')}
+ ${fieldHtml(team ? 'סיסמת צוות חדשה · 12 תווים לפחות' : 'סיסמת מנהל חדשה · 12 תווים לפחות', 'password', '', 'type="password" required minlength="12" autocomplete="new-password"')}
+ ${fieldHtml('אימות סיסמה', 'repeat', '', 'type="password" required minlength="12" autocomplete="new-password"')}
+ ${submit('שמירת סיסמה')}${team && state.hasStaff ? btn('disableStaff', 'ביטול חשבון צוות', '', 'danger') : ''}</form>`,
+  );
+}
+function more() {
+  const c = active();
+  dialog(
+    'פעולות בפנייה ' + c.id,
+    `<div class="group">
+ ${
+   c.status === 'open'
+     ? btn('reanalyze', 'ניתוח מקומי מחדש', 'refresh', 'outline full', key('local')) +
+       (state.cloud
+         ? btn('reanalyze', 'ניתוח עם Gemini', 'ai', 'primary full', key('gemini'))
+         : notice('אפשר להפעיל ניתוח עם Gemini במסך הניהול בגרסה המלאה.'))
+     : ''
+ }
+ ${c.status !== 'approved' ? btn('append', 'הוספת פרטים לפנייה', 'plus', 'outline full') : ''}
+ ${btn('exportCase', 'העתקת סיכום כולל המקור', 'copy', 'outline full')}
+ ${btn('related', 'חיפוש נוהל מתאים', 'book', 'outline full')}
+ ${admin() ? btn('deleteCase', 'מחיקת הפנייה', '', 'danger full') : ''}</div>`,
+  );
+}
+function showHelp() {
+  dialog(
+    'מדריך קצר למקור',
+    `<div class="guide"><h3>1 &nbsp; פותחים פנייה</h3><p>בחרו דוגמה מהתיבה או הדביקו נוסח חדש. אפשר ללחוץ על כל פרט כדי לראות את המשפט המדויק שבו הופיע.</p>
+ <h3>2 &nbsp; בודקים את ההמלצה</h3><p>בדקו את המקור, שנו יעד לפי הצורך או נסחו שאלת הבהרה. ההחלטה נשמרת מקומית בלבד. אפשר להעתיק סיכום להעברה ידנית.</p>
+ <h3>3 &nbsp; מחפשים נוהל</h3><p>בחרו שאלה לדוגמה ולחצו על חיפוש. פתחו את המקור כדי לראות את הסעיף בהקשרו. אפשר לתת משוב ולתעד זמן חיפוש ידני להשוואה.</p>
+ <h3>4 &nbsp; עובדים עם Gemini</h3><p>בגרסה המלאה המנהל מזין מפתח, בודק חיבור ומאפשר שימוש בענן. בכל פעולה צריך לבחור בענן ולאשר העברה. מצב מקומי מבוסס על כללי ניתוב וחיפוש טקסט.</p>
+ ${notice('אב־טיפוס לתרגול. הפניות והנהלים לדוגמה בדויים. אין להזין מידע רגיש. אין להסתמך על המערכת לזיהוי מקרי חירום.', 'warn')}</div>`,
+  );
+}
+function copyText(text) {
+  const fallback = () => {
+    dialog(
+      'העתקה ידנית',
+      `<label>בחרו והעתיקו את הטקסט<textarea readonly rows="9">${e(text)}</textarea></label>`,
+    );
+    $('#modal textarea').select();
+  };
+  if (!navigator.clipboard?.writeText) return fallback();
+  navigator.clipboard
+    .writeText(text)
+    .then(() => toast('הטקסט הועתק'))
+    .catch(fallback);
+}
+function exportMetrics() {
+  const data = [
+    ['סוג', 'תאריך', 'שיטה', 'ממצא', 'משוב', 'זמן מערכת בשניות', 'זמן ידני בשניות'],
+    ...state.queries.map((q) => [
+      'חיפוש',
+      q.time,
+      q.engine,
+      q.found ? 'נמצא מקור' : 'ללא מענה',
+      q.feedback,
+      q.seconds,
+      q.baseline,
+    ]),
+    ...state.cases
+      .filter((c) => c.decision)
+      .map((c) => [
+        'ניתוב',
+        c.decision.time,
+        c.analysis.engine,
+        c.status,
+        c.analysis.routeId === c.decision.routeId ? 'ללא שינוי' : 'שינוי יעד',
+        '',
+        '',
+      ]),
+  ];
+  const blob = new Blob(
+    [
+      '\ufeff' +
+        data
+          .map((row) => row.map((v) => '"' + String(v ?? '').replaceAll('"', '""') + '"').join(','))
+          .join('\r\n'),
+    ],
+    { type: 'text/csv;charset=utf-8;' },
+  );
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Makor-metrics.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function showQuote(isFact, i) {
+  const c = active(),
+    a = c.analysis,
+    fact = isFact ? a.facts[i] : null,
+    quote = isFact ? fact.quote : a.quotes[i];
+  $('#originalText').innerHTML = marked(c.text, [quote]);
+  $('#citation').innerHTML =
+    `<div class="paragraph hit"><div class="row spread"><b>${fact ? e(fact.label) : 'בסיס ההמלצה'} · ציטוט מדויק</b>${btn('clearQuote', '', 'close', 'ghost', 'aria-label="סגירת ציטוט"')}</div><p>${fact ? marked(quote, [fact.value]) : e(quote)}</p></div>`;
+  $('#citation').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+async function mutate(action, body, msg) {
+  const data = await api(action, body);
+  modal.close();
+  if (msg) toast(msg);
+  return data;
+}
+function nav(id) {
+  modal.close();
+  page = id;
+  render();
+  window.scrollTo(0, 0);
+}
+const formData = (f) => Object.fromEntries(new FormData(f).entries());
+async function click(button) {
+  const { act, id, section } = button.dataset,
+    c = active(),
+    ref = { id: c?.id, rev: c?.rev };
+  switch (act) {
+    case 'close':
+      modal.close();
+      return;
+    case 'page':
+      return nav(id);
+    case 'help':
+      return showHelp();
+    case 'new':
+      return newCase();
+    case 'logout':
+      return api('logout');
+    case 'reset':
+      if (confirm('לאפס את כל נתוני ההדגמה?')) location.reload();
+      return;
+    case 'refresh':
+      result = null;
+      await api();
+      return render();
+    case 'tab':
+      tab = id;
+      return renderMain();
+    case 'select': {
+      selected = id;
+      document.querySelectorAll('.caseRow').forEach((el) => {
+        el.classList.toggle('current', el.dataset.id === id);
+        el.setAttribute('aria-pressed', String(el.dataset.id === id));
+      });
+      $('#detail').innerHTML = caseView();
+      if (innerWidth <= 820) $('#detail').scrollIntoView({ behavior: 'smooth' });
+      else if ($('#detail').getBoundingClientRect().top < 0)
+        $('#detail').scrollIntoView({ block: 'start' });
+      return;
+    }
+    case 'more':
+      return more();
+    case 'fact':
+    case 'quote':
+      return showQuote(act === 'fact', Number(id));
+    case 'clearQuote':
+      $('#detail').innerHTML = caseView();
+      return;
+    case 'copy':
+      return copyText(c.text);
+    case 'exportCase':
+      return copyText(
+        [
+          c.title,
+          'פנייה ' + c.id,
+          c.text,
+          '',
+          c.decision
+            ? 'החלטה · ' + labels[c.status] + ' · ' + c.decision.routeName
+            : 'הצעה שטרם אושרה · ' + rd(c.analysis.routeId),
+          c.decision?.note || c.analysis.reason,
+          ...c.analysis.facts.map((f) => f.label + ' — ' + f.value + ' | ״' + f.quote + '״'),
+        ].join('\n'),
+      );
+    case 'decide':
+    case 'wait':
+      return openDecision(act === 'wait');
+    case 'append':
+      return dialog(
+        'השלמת פרטים לפנייה',
+        `<form id="append">${c.decision ? notice(c.decision.note) : ''}
+ <label>מידע שהתקבל<textarea name="text" rows="5" required minlength="3" maxlength="2000"></textarea></label>
+ <small>הטקסט יתווסף לפנייה המקורית וינותח מחדש במצב מקומי. ${cloudNote}</small>${submit('הוספה ובדיקה מחדש')}</form>`,
+      );
+    case 'reopen':
+      await mutate('reopen', ref, 'הפנייה נפתחה מחדש');
+      tab = 'all';
+      return render();
+    case 'deleteCase':
+      if (!confirm('למחוק את הפנייה לצמיתות?')) return;
+      await mutate(act, ref, 'הפנייה נמחקה');
+      return render();
+    case 'reanalyze':
+      if (id === 'gemini' && !askConsent('טקסט הפנייה ותיאורי היעדים')) return;
+      await mutate(act, { ...ref, engine: id, confirm: true }, 'הניתוח עודכן');
+      return render();
+    case 'related':
+      question =
+        {
+          it: 'אילו פרטים צריך לצרף לדיווח על תקלה בכיתת מחשבים?',
+          transport: 'למי מדווחים על איחור בהסעה?',
+          registration: 'איך בודקים את מצב בקשת הרישום לבית ספר?',
+        }[c.analysis.routeId] || c.title;
+      result = null;
+      nav('book');
+      $('#ask textarea').focus();
+      return;
+    case 'example':
+      $('#ask textarea').value = button.textContent.trim();
+      $('#ask textarea').focus();
+      return;
+    case 'doc':
+      return documentDialog(docBy(id), Number(section));
+    case 'addDoc':
+      return addDocDialog(docBy(id));
+    case 'docFilter':
+      docFilter = id;
+      return renderMain();
+    case 'approveDoc':
+    case 'archiveDoc':
+    case 'deleteDoc':
+      if (
+        !confirm(
+          act === 'approveDoc'
+            ? 'בדקתם את התוכן והחלוקה לסעיפים? אישור יחליף גרסה מאושרת בעלת אותו שם.'
+            : act === 'archiveDoc'
+              ? 'להוציא את הגרסה מתוצאות החיפוש?'
+              : 'למחוק גרסה זו לצמיתות?',
+        )
+      )
+        return;
+      await mutate(
+        'docStatus',
+        {
+          id,
+          status: act === 'approveDoc' ? 'approved' : act === 'archiveDoc' ? 'archived' : 'delete',
+          reviewed: true,
+        },
+        'ספריית הנהלים עודכנה',
+      );
+      result = null;
+      docFilter = 'all';
+      return render();
+    case 'rate':
+      return dialog(
+        'משוב על החיפוש',
+        `<form id="feedback" data-rate="${id}" data-seconds="${Math.max(0, (Date.now() - attachedAt) / 1000).toFixed(1)}"><p>אם מדדתם כמה זמן נדרש למציאת התשובה ללא המערכת, אפשר להוסיף את הנתון להשוואה.</p>
+ ${fieldHtml('זמן חיפוש ידני בשניות · רשות', 'baseline', '', 'type="number" min="0.1" step="0.1" max="86400"')}${submit('שמירת המשוב')}</form>`,
+      );
+    case 'csv':
+      return exportMetrics();
+    case 'diagnose': {
+      if (
+        !confirm(
+          'לבצע שתי בקשות ל־Gemini עם פנייה ונוהל בדויים בלבד? הבדיקה צורכת מכסה ואינה שומרת את המפתח.',
+        )
+      )
+        return;
+      const msg = $('#testMessage');
+      msg.textContent = 'בודק ניתוב ואימות ציטוטים…';
+      try {
+        const res = await api('diagnose', { ...formData($('#key')), confirm: true });
+        msg.textContent =
+          'יעד מחשוב וציטוט בפנייה · ' +
+          (res.route ? 'תקין' : 'לא אומת') +
+          ' | ציטוט מתוך נוהל · ' +
+          (res.source ? 'תקין' : 'לא אומת') +
+          '. ' +
+          [...new Set(res.errors)].join(' ');
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+      return;
+    }
+    case 'test': {
+      const values = formData($('#key')),
+        msg = $('#testMessage');
+      msg.textContent = 'בודק…';
+      try {
+        await api('test', values);
+        msg.textContent =
+          'החיבור הצליח. התקבלה תשובה תקינה מהמודל. שמרו את ההגדרות כדי להשתמש בהן.';
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+      return;
+    }
+    case 'clearSamples':
+    case 'removeKey':
+      if (
+        !confirm(
+          act === 'clearSamples'
+            ? 'להסיר את כל הפניות והנהלים שסומנו כדוגמאות?'
+            : 'להסיר את המפתח ולעבור למצב מקומי?',
+        )
+      )
+        return;
+      await mutate(act, {}, 'הנתונים עודכנו');
+      result = null;
+      return render();
+    case 'password':
+    case 'staff':
+      return credentials(act);
+    case 'disableStaff':
+      if (confirm('להפסיק את הגישה של חשבון הצוות?')) {
+        await mutate(
+          'staff',
+          { disable: true, current: $('#staff [name=current]').value },
+          'חשבון הצוות בוטל',
+        );
+        render();
+      }
+      return;
+    case 'route': {
+      const r = state.routes.find((r) => r.id === id);
+      dialog(
+        r ? 'עריכת יעד' : 'יעד ניתוב חדש',
+        `<form id="route" ${key(id)}>
+  ${fieldHtml('שם היחידה', 'name', r?.name, 'required maxlength="60"')}
+  <label>תחומי אחריות<textarea name="description" required maxlength="220">${e(r?.description)}</textarea></label>
+  <label>מילות זיהוי מופרדות בפסיק<textarea rows="5" name="keywords" maxlength="1800" ${id === 'general' ? 'readonly' : 'required'}>${e(r?.keywords.join(', '))}</textarea></label>${submit('שמירת יעד')}</form>`,
+      );
+      return;
+    }
+  }
+}
+async function onSubmit(f) {
+  const b = formData(f),
+    act = f.id;
+  if ($('#dialogError')) $('#dialogError').textContent = '';
+  if (b.repeat !== undefined && b.repeat !== b.password) throw Error('הסיסמאות אינן תואמות');
+  delete b.repeat;
+  if (act === 'access') {
+    await api(f.dataset.action, { ...b, samples: !!b.samples });
+    return render();
+  }
+  if (act === 'new' || act === 'ask') {
+    if (
+      b.cloud &&
+      !askConsent(act === 'new' ? 'טקסט הפנייה ותיאורי היעדים' : 'השאלה וקטעים מתוך הנהלים שנמצאו')
+    )
+      return;
+    b.engine = b.cloud ? 'gemini' : 'local';
+    b.confirm = !!b.cloud;
+    if (act === 'ask') {
+      question = b.question;
+      attachedAt = Date.now();
+      result = await api(act, b);
+      renderMain();
+      $('#results').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    const data = await mutate(act, b);
+    selected = data.id;
+    tab = 'all';
+    search = '';
+    nav('inbox');
+    if (innerWidth <= 820) $('#detail').scrollIntoView();
+    if (data.duplicate) toast('הפנייה כבר קיימת. פתחנו אותה עבורך.');
+    return;
+  }
+  if (act === 'append') {
+    const c = active();
+    await mutate(act, { ...b, id: c.id, rev: c.rev }, 'המידע נוסף והניתוח עודכן');
+    tab = 'all';
+    search = '';
+    return render();
+  }
+  if (act === 'decision') {
+    const c = active();
+    await mutate(
+      act,
+      { ...b, reviewed: !!b.reviewed, status: f.dataset.status, id: c.id, rev: c.rev },
+      'ההחלטה נשמרה. לא בוצעה שליחה.',
+    );
+    tab = 'all';
+    return render();
+  }
+  if (act === 'feedback') {
+    await mutate(act, {
+      id: result.id,
+      feedback: f.dataset.rate,
+      seconds: Number(f.dataset.seconds),
+      baseline: Number(b.baseline),
+    });
+    result.rated = true;
+    return renderMain();
+  }
+  if (act === 'addDoc') {
+    const data = await mutate(act, b, 'הטיוטה נשמרה. בדקו ואשרו את הנוסח.');
+    docFilter = 'all';
+    render();
+    return documentDialog(docBy(data.id));
+  }
+  if (act === 'key') b.cloud = !!b.cloud;
+  if (act === 'route') b.id = f.dataset.id;
+  await mutate(act, b, 'השינויים נשמרו');
+  render();
+}
+document.addEventListener('click', (ev) => {
+  const button = ev.target.closest('button[data-act]');
+  if (button && !loading) click(button).catch(failure);
+});
+document.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (loading) return;
+  onSubmit(ev.target).catch((err) => {
+    if ($('#accessError')) $('#accessError').textContent = err.message;
+    else failure(err);
+  });
+});
+document.addEventListener('input', (ev) => {
+  if (ev.target.id === 'search') {
+    search = ev.target.value;
+    $('#rows').innerHTML = rowList();
+    $('#detail').innerHTML = caseView();
+  }
+});
+modal.addEventListener('close', () => {
+  if (!modal.open) modal.innerHTML = '';
+});
+api()
+  .then(render)
+  .catch((err) => {
+    root.innerHTML =
+      '<div class="empty">לא ניתן לפתוח את סביבת העבודה. בדקו שהשרת המקומי פועל.</div>';
+    failure(err);
+  });
+</script></body>
+</html>

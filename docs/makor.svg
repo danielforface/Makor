@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 278" width="1200" height="278" role="img" aria-labelledby="title desc">
+  <title id="title">מקור | Makor</title>
+  <desc id="desc">ממילים בפנייה להצעת ניתוב. המערכת ממליצה להעביר פנייה על מקרן לתמיכה במחשוב, והעובד מחליט.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#0e4a49"/><stop offset=".7" stop-color="#102f39"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.25" fill="#64d8bf" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="278" rx="24" fill="url(#navy)"/>
+  <path fill="url(#dots)" d="M0 158Q270 258 480 0H0ZM370 278Q552 205 595 77L746 278Z"/>
+  <g font-family="Arial,'Noto Sans Hebrew',sans-serif">
+    <g transform="translate(1050 48) scale(2.1)">
+      <rect width="44" height="44" rx="13" fill="#23c8a7"/>
+      <path d="M10 10v22l12-6 12 6V10l-12 6z" fill="white"/>
+      <path d="M22 16v10l12 6V10z" fill="#b8f4e2"/>
+    </g>
+    <text x="1024" y="114" text-anchor="end" font-size="68" font-weight="700" fill="#fff">מקור</text>
+    <text x="840" y="106" text-anchor="end" font-size="27" letter-spacing="5" font-weight="bold" fill="#8ce1ce">MAKOR</text>
+    <text x="1141" y="190" text-anchor="end" font-weight="bold" font-size="32" fill="#fff">ניתוב פניות וחיפוש בנהלים</text>
+    <text x="1141" y="231" text-anchor="end" font-size="23" fill="#c9e7e6">כל ציטוט מוביל למקור שלו</text>
+    <rect x="64" y="36" width="517" height="102" rx="15" fill="#fff"/>
+    <rect x="485" y="84" width="73" height="32" rx="5" fill="#fff0b5"/>
+    <text x="553" y="68" text-anchor="end" font-size="18" font-weight="bold" fill="#55717a">פנייה לדוגמה</text>
+    <text x="553" y="108" font-size="23" text-anchor="end" fill="#14333c">המקרן לא מציג תמונה בכיתה</text>
+    <path d="M545 138v29l-6-6m6 6 6-6" fill="none" stroke="#7febcb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="139" y="181" width="442" height="64" rx="12" fill="#d8f8ee"/>
+    <g stroke="#047662" stroke-width="2.3" fill="none" stroke-linecap="round">
+      <rect x="529" y="200" width="29" height="20" rx="3"/><path d="M543.5 220v6m-8 0h16"/>
+    </g>
+    <text x="509" y="221" text-anchor="end" font-size="23" font-weight="bold" fill="#076854">תמיכה במחשוב</text>
+    <text x="166" y="220" font-size="18" fill="#35655d">לבדיקת עובד</text>
+  </g>
+</svg>

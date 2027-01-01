@@ -1,0 +1,23 @@
+{
+  "name": "makor-desk",
+  "version": "1.0.0",
+  "description": "Hebrew request triage and approved policy search for school teams, with source quotes, human review and optional Gemini analysis.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test",
+    "evaluate": "node evaluation.mjs",
+    "demo": "node build-demo.mjs",
+    "check": "node --test && node evaluation.mjs --strict && node holdout.mjs --strict",
+    "holdout": "node holdout.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielforface/Makor.git"
+  },
+  "homepage": "https://github.com/danielforface/Makor#readme"
+}

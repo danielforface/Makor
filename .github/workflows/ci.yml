@@ -1,0 +1,37 @@
+name: Makor checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    name: Node 24 on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Run unit, API, and synthetic regression checks
+        run: npm run check
+      - name: Rebuild offline demo
+        run: node build-demo.mjs
+      - name: Rebuild Hebrew guide
+        run: python scripts/build_guide.py
+      - name: Require the standalone files to match the source
+        run: git diff --exit-code -- Makor-Demo-HE.html START-HERE-HE.html
+      - name: Validate source archive
+        run: python scripts/package.py
